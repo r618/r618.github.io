@@ -53,6 +53,9 @@ Most of the stuff I make relates to humans.
 ## [Hollows Of NHI](https://r618.github.io/HollowsOfNHI/)
 - "A Disclosure Rogue!" - a Rogue variant set in the modern age of complete disclosure.
 
+## [CrawlSonic](https://r618.github.io/CrawlSonic/)
+- Hack'n'slash rhythmical dungeon crawler and electronic music generator, with MIDI out and AUv3 as IAP (iOS/iPadOS/macOS)
+
 ## [TraceSonic](https://r618.github.io/TraceSonic/)
 - an experimental additive monosynth interpreting screen pixel data (iOS/iPadOS/macOS)
 
@@ -60,16 +63,13 @@ Most of the stuff I make relates to humans.
 - an experimental live processor similar to now defunct RjDj scenes (iOS/iPadOS/macOS)
 
 ## [HostSonic μ](https://r618.github.io/HostSonicMicro/)
-- small but capable AU (AudioUnit) hosting application (iPadOS/macOS)
+- small but capable AU (AudioUnit) hosting application (iOS/iPadOS/macOS)
 
 ## [Space Pulse](https://r618.github.io/SpacePulse/)
 - I wanted a simple, glanceable widget for the Moon and other celestial bodies (iOS, iPadOS, and macOS; scientifically accurate).
 
 ## [Beacon Echo](https://r618.github.io/Beacon/)
 - network monitor with saved outage history, latency charts and diagnostics for Mac, iPhone and iPad
-
-## [CrawlSonic](https://r618.github.io/CrawlSonic/)
-- a dungeon crawl that plays as music, also a music generator, MIDI out and AUv3 (iOS/iPadOS/macOS/visionOS)
 
 ## Contact
 - Selected current [work and installations for clients](https://www.youtube.com/channel/UCVdrkPBPUXeglvUY4hqOydA)
