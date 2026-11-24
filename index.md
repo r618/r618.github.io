@@ -68,6 +68,9 @@ Most of the stuff I make relates to humans.
 ## [Beacon Echo](https://r618.github.io/Beacon/)
 - network monitor with saved outage history, latency charts and diagnostics for Mac, iPhone and iPad
 
+## [CrawlSonic](https://r618.github.io/CrawlSonic/)
+- a dungeon crawl that plays as music, also a music generator, MIDI out and AUv3 (iOS/iPadOS/macOS/visionOS)
+
 ## Contact
 - Selected current [work and installations for clients](https://www.youtube.com/channel/UCVdrkPBPUXeglvUY4hqOydA)
 - [Twitter](http://twitter.com/r618)  

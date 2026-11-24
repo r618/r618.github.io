@@ -1,0 +1,25 @@
+CrawlSonic — Privacy Policy
+Last updated: 24 November 2026
+
+CrawlSonic is a game and music generator by Martin Cvengroš.
+
+The app
+
+CrawlSonic has no user accounts, advertising, analytics or usage tracking. It makes no network connections of its own. Settings, saved runs and the hall of fame stay on your device.
+
+In-app purchase
+
+MIDI Out & AUv3 is bought through the App Store. Apple handles the payment; the developer receives no personal or payment details. The unlock is stored on your device and shared with CrawlSonic's own Audio Unit through an app group.
+
+MIDI and Audio Units
+
+MIDI out sends notes to the apps and devices you connect. MIDI files you load are read on your device and not sent anywhere. When CrawlSonic runs as an Audio Unit inside another app, that host app's own privacy policy also applies.
+
+This website
+
+This app page uses Google Analytics to measure website visits. That is separate from the CrawlSonic app, which does not use analytics. Google handles website analytics data under its own privacy policy.
+
+Contact
+
+For questions about this policy:
+mcv618 _ at _ gmail _ dot _ com
