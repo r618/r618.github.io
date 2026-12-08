@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Iron Vigil · Sword training</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 42 46" aria-hidden="true"><path d="M5 5l16-4 16 4v19q-4 11-16 19Q9 35 5 24zM10 9l11-3 11 3v15q-4 8-11 13-7-5-11-13z"/><path d="M21 10v20m-5-14 5 3 5-3"/></svg><span>Iron Vigil</span></div><div class="actions"><button id="sound"></button><button id="full"></button></div></header>
+<main><div class="heading"><div><div class="eyebrow"><i></i> THE TRAINING GROUNDS</div><h1>Knightfall</h1></div><div class="live"><b></b> Arena live</div></div>
+<section id="arena" aria-label="Sword training arena. Hold the left mouse button and swipe across the knight.">
+<canvas id="view"></canvas>
+<div class="place"><span class="diamond">✥</span><div><small>LOCATION</small><strong>Stonewatch Keep</strong></div></div>
+<div id="points"><small>SCORE</small><strong id="score">00000</strong><span id="combo"></span></div>
+<div id="notice" role="status"></div>
+<div class="target"><span class="rule"></span><small>OPPONENT <span id="number">01</span></small><span class="rule"></span><strong id="opponent">—</strong></div>
+<div id="cursor"></div>
+<div id="fps"></div>
+<div id="intro"><div class="card"><small>SWORD TRAINING</small><h2>Draw your blade</h2><p>Hold the left button and <b>swing fast</b> across a knight.<br>Shields block, parries deflect — strike where they're open.<br>When a blade glints, hit first for a <b>counter</b>.</p><button id="begin">Begin</button></div></div>
+</section>
+<div class="bottom"><div class="instruction"><span class="mouse"></span><span><b>Hold &amp; swing</b> across the knight to strike.</span></div><div class="stats"><span><small>HITS</small> <b id="hits">0</b></span><i></i><span><small>BEST</small> <b id="best">0</b></span><i></i><button id="reset" title="Reset session" aria-label="Reset session">↺</button></div></div></main>
+<script src="three.min.js"></script>
+<script src="textures.js"></script>
+<script src="scene.js"></script>
+<script src="knight.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body></html>
