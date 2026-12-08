@@ -7,7 +7,7 @@
   </head>
   <body style="text-align: center; padding: 0; border: 0; margin: 0;">
     <canvas id="unity-canvas" width=960 height=600 tabindex="-1" style="width: 960px; height: 600px; background: #231F20"></canvas>
-    <script src="Build/web.loader.js"></script>
+    <script src="Build/_build.loader.js"></script>
     <script>
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         // Mobile device style: fill the whole browser client area with the game canvas:
@@ -27,9 +27,9 @@
 
       createUnityInstance(document.querySelector("#unity-canvas"), {
         arguments: [],
-        dataUrl: "Build/web.data.gz",
-        frameworkUrl: "Build/web.framework.js.gz",
-        codeUrl: "Build/web.wasm.gz",
+        dataUrl: "Build/_build.data.unityweb",
+        frameworkUrl: "Build/_build.framework.js.unityweb",
+        codeUrl: "Build/_build.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Interactstyle sro",
         productName: "if_crocodilepool_unitysrc",
