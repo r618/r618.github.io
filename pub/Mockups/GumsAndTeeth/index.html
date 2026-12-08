@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c1a23"><title>Orální atlas</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/three.js"></script><script defer src="specimen.js"></script><script defer src="atlas-image.js"></script><script defer src="atlas-view.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 10C5 4 11 3 16 6c5-3 11-2 11 4 0 4-2 6-3 11s-2 7-4 7-1-10-4-10-2 10-4 10-3-3-4-7-3-7-3-11Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>Orální atlas</div><div class="partners">Sensodyne <i></i> parodontax</div>
+<details id="settings"><summary aria-label="Nastavení zobrazení">⚙</summary><div><label>Kvalita zobrazení <select id="quality"><option value="balanced">Vyvážená</option><option value="high">Vysoká</option><option value="low">Úsporná</option></select></label><button id="mode">Prohlédnout řez zubem</button></div></details></header>
+<main><div id="copy"></div>
+<section class="field" aria-label="Anatomická studie úst">
+<div class="plate" id="plate"><img class="anatomy" alt="Horní a dolní zubní oblouk" draggable="false"><div id="targets"></div></div>
+<div id="model" hidden></div><div class="inset" hidden><img id="detail" alt=""><span id="specLabel"></span></div></section>
+<div class="dock" id="dock"></div></main>
+<div id="live" class="sr" role="status" aria-live="polite"></div></body></html>
