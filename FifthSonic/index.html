@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="scifi">
+<head>
+    <!-- Google tag (gtag.js), shared with the other app pages. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GCDP208E0R"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-GCDP208E0R');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FifthSonic | Generative electronic music</title>
+    <meta name="description" content="A generative music app for iPhone, iPad and Mac. It makes electronic music on its own, user can influence what it plays with tone pads, genres and scales. AUv3, MIDI and MPE out.">
+    <meta name="author" content="Martin Cvengroš (r618)">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#112936">
+    <link rel="canonical" href="https://r618.github.io/FifthSonic/">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Martin Cvengroš | r618">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="FifthSonic | Generative electronic music">
+    <meta property="og:description" content="A music app that makes electronic music on its own. User can influence what it plays with tone pads, genres and scales. iPhone, iPad and Mac. AUv3, MIDI and MPE out.">
+    <meta property="og:url" content="https://r618.github.io/FifthSonic/">
+    <meta property="og:image" content="https://r618.github.io/FifthSonic/social.png">
+    <meta property="og:image:secure_url" content="https://r618.github.io/FifthSonic/social.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="FifthSonic icon and title over the app's dashboard">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@r618">
+    <meta name="twitter:title" content="FifthSonic | Generative electronic music">
+    <meta name="twitter:description" content="A music app that makes electronic music on its own. User can influence what it plays with tone pads, genres and scales. iPhone, iPad and Mac. AUv3, MIDI and MPE out.">
+    <meta name="twitter:image" content="https://r618.github.io/FifthSonic/social.png">
+    <meta name="twitter:image:alt" content="FifthSonic icon and title over the app's dashboard">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "FifthSonic",
+      "url": "https://r618.github.io/FifthSonic/",
+      "description": "A generative music app that makes electronic music on its own. User can influence what it plays with tone pads, genres and scales. Runs as an AUv3 instrument and MIDI generator, sends MIDI and MPE.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Martin Cvengroš",
+        "url": "https://r618.github.io/"
+      },
+      "mainEntityOfPage": "https://r618.github.io/FifthSonic/",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Music",
+      "operatingSystem": [
+        "iOS 18 or later",
+        "iPadOS 18 or later",
+        "macOS 15 or later",
+        "visionOS 2.2 or later"
+      ],
+      "image": "https://r618.github.io/FifthSonic/social.png",
+      "screenshot": "https://r618.github.io/FifthSonic/dashboard-mac.webp"
+    }
+    </script>
+    <link rel="preload" href="glass-tty-vt220.ttf" as="font" type="font/ttf" crossorigin>
+    <style>
+        /* Glass TTY VT220, the app's own face (public domain, Viacheslav Slavinsky). */
+        @font-face {
+            font-family: "Glass TTY";
+            src: url("glass-tty-vt220.ttf") format("truetype");
+            font-display: swap;
+        }
+
+        /* The app's six themes (FifthTheme.swift, dark variants). --s1…5 colour the score, --p1…5 the tone pucks. */
+        :root, [data-theme="scifi"] {
+            --page: #0f2533; --panel: #243e4e; --surface: #1b354c; --well: #1b3648; --key: #1f3b4f;
+            --ink: #d6edf7; --dim: #8ca8ba; --gold: #ffb84d; --mint: #5cdbf0; --rose: #ff7070; --violet: #ad9eff;
+            --s1: #d6edf7; --s2: #9bb2bf; --s3: var(--mint); --s4: var(--gold); --s5: var(--violet);
+            --p1: var(--s1); --p2: var(--s2); --p3: var(--s3); --p4: var(--s4); --p5: var(--s5);
+            --playhead: var(--ink); --chip-on: var(--gold); --chip-on-bg: rgba(255, 184, 77, 0.12);
+            --glow: rgba(92, 219, 240, 0.45); --shade: rgba(3, 14, 22, 0.55);
+        }
+        [data-theme="warm"] {
+            --page: #2d1b11; --panel: #543722; --surface: #433022; --well: #432e22; --key: #553923;
+            --ink: #f0e0bd; --dim: #baab8c; --gold: #f0ba63; --mint: #61d6b3; --rose: #f57d82; --violet: #b5a3f5;
+            --s1: #f0e0bd; --s2: #c4b495; --s3: var(--mint); --s4: var(--gold); --s5: var(--violet);
+            --glow: rgba(240, 186, 99, 0.4); --chip-on-bg: rgba(240, 186, 99, 0.12); --shade: rgba(20, 10, 4, 0.55);
+        }
+        [data-theme="neon"] {
+            --page: #1c0e30; --panel: #422059; --surface: #2d2356; --well: #2d1f50; --key: #442565;
+            --ink: #f5e0ff; --dim: #b89ed6; --gold: #ffc740; --mint: #40f2f2; --rose: #ff5ca3; --violet: #bd8aff;
+            --s1: var(--rose); --s2: #c7b0e0; --s3: var(--violet); --s4: var(--mint); --s5: var(--gold);
+            --glow: rgba(255, 92, 163, 0.45); --chip-on-bg: rgba(255, 199, 64, 0.12); --shade: rgba(12, 4, 24, 0.55);
+        }
+        [data-theme="moss"] {
+            --page: #132a1d; --panel: #2b422a; --surface: #20382e; --well: #1c372b; --key: #2d452e;
+            --ink: #e3edd1; --dim: #9cb091; --gold: #edb55e; --mint: #80e09e; --rose: #fa826e; --violet: #baabf0;
+            --s1: var(--gold); --s2: #b3c3a8; --s3: var(--rose); --s4: var(--mint); --s5: var(--violet);
+            --glow: rgba(128, 224, 158, 0.4); --chip-on-bg: rgba(237, 181, 94, 0.12); --shade: rgba(4, 14, 8, 0.55);
+        }
+        [data-theme="mono"] {
+            --page: #1a1a1a; --panel: #333333; --surface: #282828; --well: #292929; --key: #363636;
+            --ink: #ededed; --dim: #a3a3a3; --gold: #ffffff; --mint: #cccccc; --rose: #ff6666; --violet: #8a8a8a;
+            --s1: #ffffff; --s2: #b5b5b5; --s3: #cccccc; --s4: #a3a3a3; --s5: #8a8a8a;
+            --glow: rgba(255, 255, 255, 0.3); --chip-on-bg: rgba(255, 255, 255, 0.1); --shade: rgba(0, 0, 0, 0.5);
+        }
+        [data-theme="screenprint"] {
+            --page: #e9dfc6; --panel: #f7ecd4; --surface: #32122e; --well: #f2e5ca; --key: #e4d2b0;
+            --ink: #32122e; --dim: #63424e; --gold: #a72d21; --mint: #4d5c19; --rose: #a82938; --violet: #723455;
+            --s1: #e9dfc6; --s2: #e9dfc6; --s3: #cfeb42; --s4: #f9ba85; --s5: #f0adb1;
+            --p1: var(--gold); --p2: var(--dim); --p3: var(--mint); --p4: var(--rose); --p5: var(--violet);
+            --playhead: #f0442d; --chip-on: var(--ink); --chip-on-bg: #cfeb42;
+            --glow: transparent; --shade: rgba(50, 18, 46, 0.18);
+        }
+        /* lanes without their own tone colours follow the score */
+        [data-theme="warm"], [data-theme="neon"], [data-theme="moss"], [data-theme="mono"] {
+            --p1: var(--s1); --p2: var(--s2); --p3: var(--s3); --p4: var(--s4); --p5: var(--s5);
+            --playhead: var(--ink); --chip-on: var(--gold);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+        body {
+            margin: 0;
+            background:
+                radial-gradient(1200px 700px at 78% -10%, color-mix(in srgb, var(--panel) 70%, transparent), transparent 70%),
+                var(--page);
+            color: var(--ink);
+            font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            transition: background-color 0.4s, color 0.4s;
+        }
+        a { color: var(--mint); text-underline-offset: 3px; }
+        img { display: block; max-width: 100%; height: auto; }
+        h1, h2, h3, .tty { font-family: "Glass TTY", ui-monospace, Menlo, monospace; font-weight: 400; }
+        .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+        /* a panel like the app's: flat surface, faint top highlight, soft drop */
+        .panel {
+            background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 92%, #fff 8%), var(--panel) 40px);
+            border-radius: 10px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 1px 0 rgba(0, 0, 0, 0.25), 0 14px 34px var(--shade);
+        }
+        .well { background: var(--well); border-radius: 6px; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35); }
+
+        /* section heading: GENRES 2 OF 15 selected */
+        .head {
+            display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+            margin: 0 0 8px; font-size: 1.9rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink);
+        }
+        .head small { font-size: 1.05rem; color: var(--dim); text-transform: none; letter-spacing: 0.02em; }
+        .intro { max-width: 66ch; margin: 0 0 26px; color: var(--dim); }
+        section { margin: 0 0 96px; scroll-margin-top: 20px; }
+
+        /* keys and chips, as the app draws them */
+        .key {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 4px 12px; border: 0; border-radius: 5px;
+            background: var(--key); color: var(--dim);
+            font: 1.05rem/1.2 "Glass TTY", ui-monospace, monospace;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 0 rgba(0, 0, 0, 0.35);
+            text-decoration: none; cursor: default;
+        }
+        button.key, a.key { cursor: pointer; }
+        .key.on { color: var(--chip-on); background: var(--chip-on-bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chip-on) 35%, transparent), 0 2px 0 rgba(0, 0, 0, 0.3); }
+        .key:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+        .keys { display: flex; flex-wrap: wrap; gap: 6px; }
+
+        /* ── header ── */
+        .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+        .top .mark { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 1.35rem "Glass TTY", monospace; }
+        .top .mark img { width: 32px; height: 32px; border-radius: 8px; }
+        .top nav { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+        .hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 44px; align-items: center; padding: 34px 0 60px; }
+        .brand { display: flex; align-items: center; gap: 20px; }
+        .brand img { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 10px 28px var(--shade); }
+        h1 { margin: 0; font-size: clamp(2.8rem, 6.4vw, 5rem); line-height: 1; color: var(--mint); text-shadow: 0 0 18px var(--glow); }
+        .tagline { margin: 10px 0 0; font: 1.35rem "Glass TTY", monospace; color: var(--dim); letter-spacing: 0.03em; }
+        .lede { margin: 26px 0 0; font-size: 1.2rem; max-width: 34ch; }
+        .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+        .cta .key { padding: 9px 18px; font-size: 1.2rem; }
+        .cta .key.on { color: var(--page); background: var(--mint); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
+        [data-theme="screenprint"] .cta .key.on { color: var(--ink); background: #cfeb42; }
+        .platforms { margin-top: 16px; color: var(--dim); font-size: 0.95rem; }
+
+        /* the mini dashboard: score above, tone field below, like the app's right column */
+        .rig { padding: 12px; }
+        .rig-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font: 1.05rem "Glass TTY", monospace; color: var(--dim); }
+        .rig-bar .session { color: var(--ink); }
+        .themes-mini { margin-left: auto; display: flex; gap: 5px; }
+        .swatch {
+            width: 18px; height: 18px; padding: 0; border-radius: 50%; border: 2px solid transparent; cursor: pointer;
+            background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%);
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+        }
+        .swatch[aria-pressed="true"] { border-color: var(--ink); }
+        .swatch:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+
+        .score { display: grid; gap: 4px; padding: 8px; background: var(--surface); border-radius: 6px; }
+        .row { display: grid; grid-template-columns: 6.2ch 1fr; gap: 8px; align-items: center; }
+        .row b { font: 0.92rem "Glass TTY", monospace; font-weight: 400; color: var(--c); }
+        [data-theme="screenprint"] .row b { color: #e9dfc6; }
+        .steps { display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; }
+        .steps i { height: 20px; border-radius: 2px; background: color-mix(in srgb, var(--c) 9%, transparent); transition: background-color 0.15s; }
+        .steps i:nth-child(4n + 1) { background: color-mix(in srgb, var(--c) 15%, transparent); }
+        .steps i.on { background: color-mix(in srgb, var(--c) var(--lit, 70%), var(--surface)); }
+        .steps i.head { box-shadow: inset 0 0 0 1px var(--playhead); }
+        .steps i.on.head { background: var(--c); box-shadow: 0 0 12px var(--c); }
+        .l1 { --c: var(--s1); } .l2 { --c: var(--s2); } .l3 { --c: var(--s3); } .l4 { --c: var(--s4); } .l5 { --c: var(--s5); }
+
+        .beat { display: flex; align-items: center; gap: 8px; margin: 10px 0 8px; font: 0.95rem "Glass TTY", monospace; color: var(--ink); white-space: nowrap; }
+        .beat::before { content: ""; width: 6px; height: 6px; background: var(--violet); }
+        .beat .seg { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+        .beat .seg i { height: 10px; border-radius: 2px; background: color-mix(in srgb, var(--dim) 25%, transparent); }
+        .beat .seg i.lit { background: var(--mint); box-shadow: 0 0 8px var(--glow); }
+
+        .field { display: grid; grid-template-columns: 1fr 34px; gap: 8px; }
+        .tone { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); height: 210px; background: var(--well); border-radius: 6px; overflow: hidden; touch-action: none; }
+        .lane { position: relative; border-left: 1px solid color-mix(in srgb, var(--dim) 18%, transparent); cursor: crosshair; }
+        .lane:first-child { border-left: 0; }
+        .lane span { position: absolute; top: 6px; left: 0; right: 0; text-align: center; font: 0.85rem "Glass TTY", monospace; color: var(--pc); pointer-events: none; }
+        .halo, .puck { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); translate: -50% -50%; border-radius: 50%; pointer-events: none; }
+        .halo { width: 44px; height: 44px; background: color-mix(in srgb, var(--pc) 20%, transparent); }
+        .puck { width: 18px; height: 18px; border: 3px solid var(--pc); background: color-mix(in srgb, var(--pc) 35%, var(--well)); box-shadow: 0 0 10px color-mix(in srgb, var(--pc) 60%, transparent); }
+        .lane:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
+        .tone-foot { display: flex; justify-content: space-between; margin-top: 6px; font: 0.85rem "Glass TTY", monospace; color: var(--dim); }
+        .p1 { --pc: var(--p1); } .p2 { --pc: var(--p2); } .p3 { --pc: var(--p3); } .p4 { --pc: var(--p4); } .p5 { --pc: var(--p5); }
+
+        .pull { display: flex; flex-direction: column; align-items: center; gap: 4px; font: 0.8rem "Glass TTY", monospace; color: var(--dim); }
+        .pull input { writing-mode: vertical-lr; direction: rtl; width: 26px; height: 170px; margin: 0; accent-color: var(--mint); }
+        .rig-note { margin: 10px 2px 0; font-size: 0.85rem; color: var(--dim); }
+
+        /* ── screens ── */
+        .shot { margin: 0 0 22px; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent), 0 24px 60px var(--shade); }
+        .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; max-width: 900px; margin: 0 auto; }
+        figure { margin: 0; }
+        .phones img { border-radius: 22px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent), 0 16px 40px var(--shade); }
+        figcaption { margin-top: 10px; text-align: center; color: var(--dim); font: 1rem "Glass TTY", monospace; }
+        .zoom { cursor: zoom-in; display: block; }
+
+        /* ── cards ── */
+        .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+        .cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .card { padding: 20px 22px; }
+        .card h3 { margin: 0 0 8px; font-size: 1.45rem; color: var(--accent, var(--ink)); letter-spacing: 0.02em; }
+        .card p { margin: 0 0 10px; color: color-mix(in srgb, var(--ink) 82%, var(--dim)); }
+        .card p:last-child { margin-bottom: 0; }
+        .card .keys { margin-top: 12px; }
+        .card.wide { grid-column: span 2; }
+        .a-mint { --accent: var(--mint); } .a-gold { --accent: var(--gold); } .a-violet { --accent: var(--violet); } .a-rose { --accent: var(--rose); }
+
+        /* ── album planner sketch ── */
+        .album { padding: 18px; }
+        .album-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; font: 1.1rem "Glass TTY", monospace; color: var(--dim); }
+        .album-bar output { color: var(--gold); letter-spacing: 0.08em; }
+        .album-bar .total { margin-left: auto; }
+        .tracks { display: flex; gap: 6px; min-height: 200px; }
+        .track { flex: var(--len) 1 0; min-width: 104px; display: flex; flex-direction: column; padding: 10px; background: var(--surface); border-radius: 6px; }
+        .track svg { width: 100%; height: 90px; margin: auto 0 8px; overflow: visible; }
+        .track path.line { fill: none; stroke: var(--tc); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+        .track path.area { fill: color-mix(in srgb, var(--tc) 18%, transparent); }
+        .track .n { font: 1rem "Glass TTY", monospace; color: var(--tc); }
+        [data-theme="screenprint"] .track { color: #e9dfc6; }
+        .track .meta { font-size: 0.82rem; line-height: 1.35; color: color-mix(in srgb, currentColor 75%, transparent); overflow-wrap: anywhere; }
+        .track .meta b { display: block; font-weight: 600; color: inherit; }
+        .album-note { margin: 12px 0 0; font-size: 0.9rem; color: var(--dim); }
+
+        /* ── lanes / sounds ── */
+        .lanes { padding: 6px 0; }
+        .lanes div { display: grid; grid-template-columns: 9ch minmax(0, 1fr); gap: 16px; padding: 12px 22px; align-items: baseline; }
+        .lanes div + div { border-top: 1px solid color-mix(in srgb, var(--dim) 18%, transparent); }
+        .lanes b { font: 1.15rem "Glass TTY", monospace; font-weight: 400; color: var(--c); }
+        [data-theme="screenprint"] .lanes b { color: var(--pc); }
+        .split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 18px; align-items: start; }
+
+        /* ── sessions & themes ── */
+        .theme-keys { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+        .theme-keys .key { gap: 8px; padding: 7px 14px; }
+        .theme-keys .key .swatch { width: 14px; height: 14px; border: 0; pointer-events: none; }
+        .sessions { columns: 3; column-gap: 18px; margin: 14px 0 0; padding: 0; list-style: none; font: 1.02rem "Glass TTY", monospace; color: var(--dim); }
+        .sessions li { break-inside: avoid; padding: 1px 0; }
+        .sessions li::before { content: "▸ "; color: var(--gold); }
+
+        /* ── MIDI presets ── */
+        table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+        th, td { text-align: left; padding: 7px 10px; border-top: 1px solid color-mix(in srgb, var(--dim) 18%, transparent); vertical-align: top; }
+        th { font: 1rem "Glass TTY", monospace; font-weight: 400; color: var(--gold); white-space: nowrap; }
+        td { color: color-mix(in srgb, var(--ink) 82%, var(--dim)); }
+        tr:first-child th, tr:first-child td { border-top: 0; }
+
+        /* ── video ── */
+        .videos { display: flex; gap: 16px; max-width: 1040px; margin: 0 auto; }
+        .viewport { position: relative; flex: 1.778 1 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #000; box-shadow: 0 0 0 2px var(--mint), 0 20px 50px var(--shade); }
+        .viewport.short { flex: 0.5625 1 0; aspect-ratio: 9 / 16; }
+        .viewport iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+        /* ── get it ── */
+        .get { display: grid; grid-template-columns: 1fr auto 1fr; gap: 28px; align-items: center; padding: 30px; }
+        .store { display: block; justify-self: end; text-decoration: none; }
+        .store.mac { justify-self: start; }
+        .store img { width: 210px; }
+        .store:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+        .soon { text-align: center; }
+        .soon .tty { display: block; font-size: 2.2rem; line-height: 1.05; color: var(--mint); text-shadow: 0 0 14px var(--glow); }
+        .soon small { display: block; margin-top: 6px; color: var(--dim); }
+        .reqs { margin: 18px 0 0; text-align: center; color: var(--dim); font: 1.02rem "Glass TTY", monospace; }
+
+        /* ── docs ── */
+        .docs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+        .doc { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; color: var(--ink); text-decoration: none; transition: translate 0.15s; }
+        .doc:hover { translate: 0 -2px; }
+        .doc:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+        .doc .tty { font-size: 1.35rem; color: var(--mint); }
+        .doc .tty::after { content: " ↗"; font-size: 0.9rem; color: var(--dim); }
+        .doc span:last-child { font-size: 0.92rem; color: var(--dim); }
+
+        dialog { padding: 0; border: 0; border-radius: 10px; background: #000; max-width: 96vw; max-height: 96vh; }
+        dialog::backdrop { background: rgba(0, 0, 0, 0.88); }
+        dialog img { max-width: 96vw; max-height: 92vh; cursor: zoom-out; }
+
+        footer { border-top: 1px solid color-mix(in srgb, var(--dim) 22%, transparent); padding: 28px 0 40px; color: var(--dim); font-size: 0.92rem; text-align: center; }
+        footer p { margin: 4px 0; }
+
+        @media (max-width: 980px) {
+            .hero { grid-template-columns: 1fr; gap: 34px; padding-top: 16px; }
+            .lede { max-width: 52ch; }
+            .cards, .split { grid-template-columns: 1fr; }
+            .cards.two { grid-template-columns: 1fr; }
+            .card.wide { grid-column: auto; }
+            .docs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .get { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+            .store, .store.mac { justify-self: center; }
+            .sessions { columns: 2; }
+        }
+        @media (max-width: 640px) {
+            body { font-size: 16px; }
+            .top nav { display: none; }
+            .phones { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+            .phones img { border-radius: 12px; }
+            .tracks { flex-direction: column; min-height: 0; }
+            .track { flex: none; display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; align-items: center; }
+            .track svg { height: 54px; margin: 0; grid-row: span 2; grid-column: 2; }
+            .videos { flex-direction: column; align-items: center; }
+            .viewport, .viewport.short { flex: none; width: 100%; }
+            .viewport.short { width: min(100%, 320px); }
+            .docs { grid-template-columns: 1fr; }
+            .lanes div { grid-template-columns: 1fr; gap: 2px; }
+        }
+        @media (max-width: 420px) {
+            .brand { gap: 14px; }
+            .brand img { width: 64px; height: 64px; border-radius: 15px; }
+            .tagline { font-size: 1.05rem; }
+            .steps i { height: 14px; }
+            .row { grid-template-columns: 5.4ch 1fr; gap: 5px; }
+            .sessions { columns: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="top">
+            <a class="mark" href="https://r618.github.io/"><img src="icon.png" alt="" width="32" height="32">r618</a>
+            <nav aria-label="Sections">
+                <a class="key" href="#steer">Controls</a>
+                <a class="key" href="#albums">Albums</a>
+                <a class="key" href="#midi">MIDI</a>
+                <a class="key" href="#docs">Help</a>
+                <a class="key on" href="#get">Get it</a>
+            </nav>
+        </div>
+
+        <header class="hero">
+            <div>
+                <div class="brand">
+                    <img src="icon.png" alt="FifthSonic icon" width="88" height="88">
+                    <div>
+                        <h1>FifthSonic</h1>
+                        <p class="tagline">generative electronic music</p>
+                    </div>
+                </div>
+                <p class="lede">An app that writes and plays its own electronic music, tracks and albums. User can influence what it plays while it's playing.</p>
+                <div class="cta">
+                    <a class="key on" href="#get">App Store ↓</a>
+                    <a class="key" href="#steer">Details</a>
+                </div>
+                <p class="platforms">iPhone · iPad · Mac · AUv3 instrument &amp; MIDI generator · MIDI &amp; MPE out</p>
+            </div>
+
+            <div class="rig panel" id="rig">
+                <div class="rig-bar">
+                    <span class="session">Quick Circuit ⌄</span>
+                    <div class="themes-mini" role="group" aria-label="Page theme"></div>
+                </div>
+                <div class="score" id="score" aria-hidden="true">
+                    <div class="row l1"><b>KICK</b><div class="steps"></div></div>
+                    <div class="row l2"><b>HAT/CLP</b><div class="steps"></div></div>
+                    <div class="row l3"><b>SUB</b><div class="steps"></div></div>
+                    <div class="row l4"><b>LEA</b><div class="steps"></div></div>
+                    <div class="row l5"><b>PAD</b><div class="steps"></div></div>
+                </div>
+                <div class="beat" aria-hidden="true"><span id="bar">BAR 1 · 132 BPM</span><div class="seg"><i></i><i></i><i></i><i></i></div></div>
+                <div class="field">
+                    <div>
+                        <div class="tone" id="tone">
+                            <div class="lane p1" tabindex="0" role="slider" aria-label="Kick density"><span>KICK</span><i class="halo"></i><i class="puck"></i></div>
+                            <div class="lane p2" tabindex="0" role="slider" aria-label="Hats and claps density"><span>HAT/CLP</span><i class="halo"></i><i class="puck"></i></div>
+                            <div class="lane p3" tabindex="0" role="slider" aria-label="Sub density"><span>SUB</span><i class="halo"></i><i class="puck"></i></div>
+                            <div class="lane p4" tabindex="0" role="slider" aria-label="Lead density"><span>LEA</span><i class="halo"></i><i class="puck"></i></div>
+                            <div class="lane p5" tabindex="0" role="slider" aria-label="Pad density"><span>PAD</span><i class="halo"></i><i class="puck"></i></div>
+                        </div>
+                        <div class="tone-foot"><span>‹ DARK</span><span>DENSE ↑ · SPARSE ↓</span><span>BRIGHT ›</span></div>
+                    </div>
+                    <label class="pull">PULL<input id="pull" type="range" min="5" max="100" value="68" aria-label="Pull"><output id="pullv">68</output></label>
+                </div>
+                <p class="rig-note">Works like the app's tone pads: height sets note density, horizontal position the tone, Pull how fast the score follows. The demo is silent.</p>
+            </div>
+        </header>
+    </div>
+
+    <main class="wrap">
+        <section id="video" style="margin-bottom: 60px">
+            <div class="videos">
+                <div class="viewport">
+                    <iframe src="https://www.youtube-nocookie.com/embed/VOVdTJwmxnM" title="FifthSonic video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+
+        <a class="zoom shot" href="dashboard-mac.webp"><img src="dashboard-mac.webp" alt="FifthSonic on the Mac: live score, mixer, genre and scale keys, tone field with five lane pucks, tempo and pull faders" width="1600" height="1000" fetchpriority="high"></a>
+        <div class="phones" style="margin-bottom: 96px">
+            <figure><a class="zoom" href="iphone-scifi.webp"><img src="iphone-scifi.webp" alt="FifthSonic on iPhone in the Sci-fi theme" width="660" height="1434" loading="lazy"></a><figcaption>Sci-fi</figcaption></figure>
+            <figure><a class="zoom" href="iphone-neon.webp"><img src="iphone-neon.webp" alt="FifthSonic on iPhone in the Neon theme, pucks spread from dark to bright" width="660" height="1434" loading="lazy"></a><figcaption>Neon</figcaption></figure>
+            <figure><a class="zoom" href="iphone-screenprint.webp"><img src="iphone-screenprint.webp" alt="FifthSonic on iPhone in the light Screenprint theme" width="660" height="1434" loading="lazy"></a><figcaption>Screenprint</figcaption></figure>
+        </div>
+
+        <section id="steer">
+            <h2 class="head">Controls</h2>
+            <p class="intro">Everything is generated on the fly, the controls affect generated score live.</p>
+            <div class="cards">
+                <div class="card panel a-mint">
+                    <h3>Tone pads</h3>
+                    <p>Each lane (kick, hats, sub, lead, pad) has a circle attractor for parameter values. Vertical position sets note density, down to silence at the bottom.</p>
+                    <p>Horizontal position sets the tone: cutoff on kick and hats, minor/major and synth parameters on the other lanes.</p>
+                </div>
+                <div class="card panel a-mint">
+                    <h3>Pull</h3>
+                    <p>Rate of change towards new position - from over many bars to almost at once.</p>
+                </div>
+                <div class="card panel a-gold">
+                    <h3>Transport</h3>
+                    <p><b>Freeze</b> repeats the current pattern; rewind and fast forward skip four bars, <| to jump to beat 0</p>
+                </div>
+                <div class="card panel wide a-gold">
+                    <h3>Genres <small class="tty" style="color: var(--dim); font-size: 1rem">15</small></h3>
+                    <p>Any combination; new bars use only the selected genres' rhythms and sounds.</p>
+                    <div class="keys" id="genres"></div>
+                </div>
+                <div class="card panel a-gold">
+                    <h3>Scales <small class="tty" style="color: var(--dim); font-size: 1rem">10</small></h3>
+                    <p>Each track uses one of the selected scales, in its own key.</p>
+                    <div class="keys" id="scales"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="albums">
+            <h2 class="head">Tracks and albums</h2>
+            <p class="intro">The app plans "albums" of three to six tracks, 3.5 to 17.5 minutes each, every track with its own key, scale and structure. When one ends, the next is generated. The same seed, genres and scales give the same album.</p>
+            <div class="album panel">
+                <div class="album-bar">
+                    <span>SEED</span><output id="seed">C0FFEE</output>
+                    <button class="key" id="reseed" type="button">New seed</button>
+                    <span class="total" id="total"></span>
+                </div>
+                <div class="tracks" id="tracks"></div>
+                <p class="album-note">A simplified illustration; the app also plans segues and album-wide changes.</p>
+            </div>
+        </section>
+
+        <section id="sounds">
+            <h2 class="head">Sounds</h2>
+            <div class="split">
+                <div class="lanes panel">
+                    <div class="l1 p1"><b>KICK</b><span>808/909 based.</span></div>
+                    <div class="l2 p2"><b>HAT/CLP</b><span>808/909 based hats and claps.</span></div>
+                    <div class="l3 p3"><b>SUB</b><span>303-style bass.</span></div>
+                    <div class="l4 p4"><b>LEA</b><span>FM, wavetable, granular or string synthesis, depending on genre.</span></div>
+                    <div class="l5 p5"><b>PAD</b><span>Pads and drones, same synth families as the lead.</span></div>
+                </div>
+                <div class="card panel">
+                    <h3>Mixer</h3>
+                    <p>Fader per lane, balanced at 0 dB; Sub, lead and pad synths change with the genre.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="sessions">
+            <h2 class="head">Sessions &amp; themes</h2>
+            <div class="split">
+                <div class="card panel">
+                    <h3 class="a-gold" style="color: var(--gold)">25 factory sessions</h3>
+                    <p>Each with its own seed, genres, scales, tempo and theme. Your own can be saved too.</p>
+                    <ul class="sessions" id="sessionList"></ul>
+                </div>
+                <div class="card panel">
+                    <h3 style="color: var(--mint)">6 colour themes</h3>
+                    <p>The buttons below switch this page to each of them.</p>
+                    <div class="theme-keys" id="themeKeys" role="group" aria-label="Page theme"></div>
+                </div>
+            </div>
+            <div class="phones" style="margin-top: 26px">
+                <figure><a class="zoom" href="iphone-sessions.webp"><img src="iphone-sessions.webp" alt="Sessions panel listing the factory sessions over Sunday Tape in the Warm theme" width="660" height="1434" loading="lazy"></a><figcaption>Sessions</figcaption></figure>
+                <figure><a class="zoom" href="iphone-themes.webp"><img src="iphone-themes.webp" alt="Theme menu over Foundry Pulse in the Mono theme" width="660" height="1434" loading="lazy"></a><figcaption>Themes</figcaption></figure>
+                <figure><a class="zoom" href="iphone-midi.webp"><img src="iphone-midi.webp" alt="Music panel over Dub Relay in the Moss theme: MIDI out, MPE out, MIDI preset and MIDI file" width="660" height="1434" loading="lazy"></a><figcaption>Music panel</figcaption></figure>
+            </div>
+        </section>
+
+        <section id="midi">
+            <h2 class="head">MIDI, MPE &amp; hosts</h2>
+            <div class="cards">
+                <div class="card panel a-mint">
+                    <h3>AUv3</h3>
+                    <p><b>FifthSonic Instrument</b> and <b>FifthSonic MIDI</b>, both following the host's tempo and transport.</p>
+                </div>
+                <div class="card panel a-gold">
+                    <h3>MIDI out</h3>
+                    <p>Channel per lane, or drums on 10, with presets for popular drum machines. Standalone app has `FifthSonic` MIDI source.</p>
+                </div>
+                <div class="card panel a-violet">
+                    <h3>MPE out</h3>
+                    <p>Lead and pad as an MPE Upper Zone, with per-note CC 74 and pressure following the lane's circle.</p>
+                </div>
+                <div class="card panel wide">
+                    <h3>MIDI presets</h3>
+                    <table>
+                        <tr><th>By lane</th><td>KICK 1 · HAT/CLP 2 · SUB 3 · LEAD 4 · PAD 5</td></tr>
+                        <tr><th>GM drums</th><td>drums on 10 (36 kick, 39 clap, 42 / 46 hats) · SUB 1 · LEAD 2 · PAD 3</td></tr>
+                        <tr><th>Split clap</th><td>as By lane, with the clap on its own channel 6</td></tr>
+                        <tr><th>Drum machines</th><td>Ruismaker (also Hammerhead), ELECTRIBE Wave, Axon 2/3, EGDR909</td></tr>
+                    </table>
+                </div>
+                <div class="card panel a-rose">
+                    <h3>MIDI files</h3>
+                    <p>Plays a MIDI file instead of the generated music, through GeneralUser GS and to MIDI out, MPE included.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="get">
+            <h2 class="head">Get it</h2>
+            <div class="get panel">
+                <!-- TODO: App Store links once the app is live -->
+                <a class="store ios" href="#get"><img src="appstorebadge.png" alt="Download on the App Store" width="598" height="200"></a>
+                <div class="soon">
+                    <span class="tty">Not out yet</span>
+                    <small>App Store and Mac App Store</small>
+                </div>
+                <a class="store mac" href="#get"><img src="macappstorebadge.png" alt="Download on the Mac App Store" width="598" height="200"></a>
+            </div>
+            <p class="reqs">iOS / iPadOS 18+ · macOS 15+ · visionOS 2.2+ · portrait &amp; landscape · No ads · No tracking · No account</p>
+        </section>
+
+        <section id="docs">
+            <h2 class="head">Help &amp; support</h2>
+            <div class="docs">
+                <a class="doc panel" href="https://github.com/r618/FifthSonic-Docs/blob/master/Help.md"><span class="tty">Help</span><span>Controls, generator, synths, MIDI, MPE and presets.</span></a>
+                <a class="doc panel" href="https://github.com/r618/FifthSonic-Docs/blob/master/Intro.md"><span class="tty">Welcome</span><span>Shown on first launch.</span></a>
+                <a class="doc panel" href="https://github.com/r618/FifthSonic-Docs/blob/master/Changelog.md"><span class="tty">Changelog</span><span>.</span></a>
+            </div>
+            <p class="intro" style="margin-top: 22px">Questions and bug reports: <a href="https://x.com/r618">X</a>, <a href="https://bsky.app/profile/r618.bsky.social">Bluesky</a>, <a href="https://www.threads.com/@r618.i">Threads</a>, .</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <p>MIDI file playback uses <a href="https://github.com/schellingb/TinySoundFont">TinySoundFont</a> and <a href="https://schristiancollins.com/generaluser.php">GeneralUser GS</a> by S. Christian Collins. Type: Glass TTY VT220 by Viacheslav Slavinsky.</p>
+            <p>&copy; 2026&ndash;present <a href="https://r618.github.io/">Martin Cvengroš</a> · <a href="privacypolicy.txt">Privacy policy</a></p>
+        </div>
+    </footer>
+
+    <dialog id="viewer"><img alt=""></dialog>
+
+    <script>
+        const $ = (s, el = document) => el.querySelector(s);
+        const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+        const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Screenshot viewer
+        const viewer = $('#viewer'), viewerImg = $('img', viewer);
+        $$('a.zoom').forEach(a => a.addEventListener('click', e => {
+            e.preventDefault();
+            viewerImg.src = a.getAttribute('href');
+            viewerImg.alt = $('img', a).alt;
+            viewer.showModal();
+        }));
+        viewer.addEventListener('click', () => viewer.close());
+
+        // Small deterministic RNG, so a seed always draws the same thing.
+        const rng = seed => () => {
+            seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+            let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+            t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+            return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        };
+
+        // ── Themes (the app's six) ──
+        const THEMES = [
+            ['scifi', 'Sci-fi', '#243e4e', '#5cdbf0'], ['warm', 'Warm', '#543722', '#f0ba63'],
+            ['neon', 'Neon', '#422059', '#ff5ca3'], ['moss', 'Moss', '#2b422a', '#80e09e'],
+            ['mono', 'Mono', '#333333', '#ededed'], ['screenprint', 'Screenprint', '#e9dfc6', '#a72d21']
+        ];
+        const swatch = (t, tag = 'button') => {
+            const el = document.createElement(tag);
+            el.className = 'swatch';
+            el.style.setProperty('--a', t[2]);
+            el.style.setProperty('--b', t[3]);
+            return el;
+        };
+        const themeButtons = [];
+        THEMES.forEach(t => {
+            const mini = swatch(t);
+            mini.type = 'button';
+            mini.title = t[1];
+            mini.setAttribute('aria-label', `${t[1]} theme`);
+            $('.themes-mini').append(mini);
+            const key = document.createElement('button');
+            key.type = 'button';
+            key.className = 'key';
+            key.append(swatch(t, 'i'), t[1]);
+            $('#themeKeys').append(key);
+            [mini, key].forEach(b => { b.dataset.theme = t[0]; b.addEventListener('click', () => setTheme(t[0])); themeButtons.push(b); });
+        });
+        function setTheme(name) {
+            document.documentElement.dataset.theme = name;
+            themeButtons.forEach(b => {
+                const on = b.dataset.theme === name;
+                b.setAttribute('aria-pressed', on);
+                if (b.classList.contains('key')) b.classList.toggle('on', on);
+            });
+            $('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--page').trim();
+            try { localStorage.setItem('fifthsonic-theme', name); } catch (e) {}
+        }
+        let saved = null;
+        try { saved = localStorage.getItem('fifthsonic-theme'); } catch (e) {}
+        setTheme(THEMES.some(t => t[0] === saved) ? saved : 'scifi');
+
+        // ── Genre and scale keys, sessions ──
+        const GENRES = ['Drone', 'Minimal', 'Neo-classical', 'Classic', 'Fracture', 'Progressive', 'Trance', 'Dub', 'Breakbeat', 'Berlin School', 'Dark Ambient', 'Dub Techno', 'Industrial', 'Downtempo', 'IDM'];
+        const SCALES = ['Harmonic minor', 'Natural minor', 'Phrygian', 'Dorian', 'Major', 'Mixolydian', 'Lydian', 'Phrygian dominant', 'Melodic minor', 'Dorian ♭2'];
+        const SESSIONS = ['Low Light', 'Dub Relay', 'Quick Circuit', 'Paper Lantern', 'Off Grid', 'Foundry Pulse', 'Not A Slow Walk', 'Glass Horizon', 'Sunday Tape', 'Static Garden', 'Night Freight', 'Bone Choir', 'Signal Bloom', 'Salt Flats', 'Undertow', 'Cold Relay', 'Rust Chapel', 'Kite Wire', 'Still Water', 'Moor Edge', 'Field Walls', 'Goods Yard', 'Branch Line', 'Ring Cairn', 'High Fell'];
+        const keys = (el, names, on) => names.forEach(n => {
+            const k = document.createElement('button');
+            k.type = 'button';
+            k.className = 'key' + (on.includes(n) ? ' on' : '');
+            k.textContent = n;
+            k.setAttribute('aria-pressed', on.includes(n));
+            k.addEventListener('click', () => k.setAttribute('aria-pressed', k.classList.toggle('on')));
+            el.append(k);
+        });
+        keys($('#genres'), GENRES, ['Progressive', 'Berlin School']);
+        keys($('#scales'), SCALES, ['Mixolydian', 'Lydian', 'Melodic minor']);
+        SESSIONS.forEach(s => { const li = document.createElement('li'); li.textContent = s; $('#sessionList').append(li); });
+
+        // ── Mini dashboard: pucks (target = halo, value = dot) glide at Pull's speed; each bar is redrawn from them ──
+        const lanes = $$('#tone .lane');
+        const state = [   // x: dark→bright, y: dense(0)→sparse(1)
+            { x: 0.3, y: 0.2 }, { x: 0.55, y: 0.58 }, { x: 0.38, y: 0.2 }, { x: 0.66, y: 0.24 }, { x: 0.7, y: 0.2 }
+        ].map(p => ({ tx: p.x, ty: p.y, x: p.x, y: p.y }));
+        const draw = () => lanes.forEach((lane, i) => {
+            const s = state[i];
+            $('.halo', lane).style.cssText = `--x:${s.tx};--y:${s.ty}`;
+            $('.puck', lane).style.cssText = `--x:${s.x};--y:${s.y}`;
+            lane.setAttribute('aria-valuenow', Math.round((1 - s.ty) * 100));
+            lane.setAttribute('aria-valuetext', `density ${Math.round((1 - s.ty) * 100)} %, brightness ${Math.round(s.tx * 100)} %`);
+        });
+        const clamp = v => Math.min(0.96, Math.max(0.04, v));
+        lanes.forEach((lane, i) => {
+            lane.setAttribute('aria-valuemin', 0);
+            lane.setAttribute('aria-valuemax', 100);
+            const set = e => {
+                const r = lane.getBoundingClientRect();
+                state[i].tx = clamp((e.clientX - r.left) / r.width);
+                state[i].ty = clamp((e.clientY - r.top) / r.height);
+                draw();
+                if (!motion) settle();
+            };
+            lane.addEventListener('pointerdown', e => { try { lane.setPointerCapture(e.pointerId); } catch (_) {} set(e); });
+            lane.addEventListener('pointermove', e => { if (lane.hasPointerCapture(e.pointerId)) set(e); });
+            lane.addEventListener('keydown', e => {
+                const d = { ArrowUp: [0, -0.08], ArrowDown: [0, 0.08], ArrowLeft: [-0.08, 0], ArrowRight: [0.08, 0] }[e.key];
+                if (!d) return;
+                e.preventDefault();
+                state[i].tx = clamp(state[i].tx + d[0]);
+                state[i].ty = clamp(state[i].ty + d[1]);
+                draw();
+                if (!motion) settle();
+            });
+        });
+        const pull = $('#pull');
+        pull.addEventListener('input', () => { $('#pullv').textContent = pull.value; });
+        const glide = () => {
+            const k = pull.value / 100 * 0.6;
+            state.forEach(s => { s.x += (s.tx - s.x) * k; s.y += (s.ty - s.y) * k; });
+            draw();
+        };
+        const settle = () => { state.forEach(s => { s.x = s.tx; s.y = s.ty; }); draw(); compose(); };
+
+        const cells = $$('#score .steps').map(steps => Array.from({ length: 16 }, () => steps.appendChild(document.createElement('i'))));
+        const rows = $$('#score .row');
+        let random = rng(0xC0FFEE), motif = [];
+        function compose() {
+            state.forEach((s, lane) => {
+                const d = 1 - s.y;   // density 0…1
+                const on = [];
+                for (let i = 0; i < 16; i++) {
+                    let p;
+                    if (lane === 0) p = i % 4 === 0 ? (d > 0.12 ? 1 : 0) * (i % 8 === 0 || d > 0.35 ? 1 : 0) : (d > 0.75 ? 0.12 : 0);
+                    else if (lane === 1) p = i % 4 === 2 ? Math.min(1, d * 1.6) : d * d * 0.7;
+                    else if (lane === 4) p = d * (i % 2 === 0 ? 0.75 : 0.35);
+                    else p = d * (i % 4 === 0 ? 0.8 : 0.5);
+                    // voices keep a motif across bars and vary it a little
+                    if (lane >= 2 && motif[lane] && random() < 0.75) on.push(motif[lane][i] && random() < Math.max(0.15, d * 1.3));
+                    else on.push(random() < p);
+                }
+                motif[lane] = on;
+                cells[lane].forEach((c, i) => c.classList.toggle('on', on[i]));
+                rows[lane].style.setProperty('--lit', `${45 + s.x * 55}%`);
+            });
+        }
+        const segs = $$('.beat .seg i');
+        let step = 0, bar = 1;
+        function tick() {
+            cells.forEach(row => { row[(step + 15) % 16].classList.remove('head'); row[step].classList.add('head'); });
+            if (step % 4 === 0) {
+                segs.forEach((s, i) => s.classList.toggle('lit', i === step / 4));
+                glide();
+            }
+            step = (step + 1) % 16;
+            if (step === 0) { bar++; $('#bar').textContent = `BAR ${bar} · 132 BPM`; compose(); }
+        }
+        draw();
+        compose();
+        if (motion) {
+            let timer = null;
+            const start = () => { if (!timer) timer = setInterval(tick, 60000 / 132 / 4); };
+            const stop = () => { clearInterval(timer); timer = null; };
+            new IntersectionObserver(([e]) => (e.isIntersecting && !document.hidden ? start() : stop())).observe($('#rig'));
+            document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+            start();
+        } else {
+            tick();
+        }
+
+        // ── Album sketch: a seed plans 3–6 tracks, each with a form drawn as its energy curve ──
+        const NOTES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+        const LENGTHS = [['short', 3.5, 6], ['medium', 6.5, 11], ['long', 12.5, 17.5]];
+        const FORMS = {
+            'build and release': t => 0.18 + 0.75 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.75)), 1.6),
+            'slow build': t => 0.12 + 0.8 * t * t * (3 - 2 * t),
+            'breakdown': t => 0.75 - 0.55 * Math.exp(-Math.pow((t - 0.55) / 0.12, 2)) - 0.45 * Math.pow(1 - t, 12) - 0.4 * Math.pow(t, 14),
+            'steady': t => 0.68 + 0.06 * Math.sin(t * 40) - 0.5 * Math.pow(1 - t, 16) - 0.45 * Math.pow(t, 16),
+            'drift': t => 0.3 + 0.12 * Math.sin(t * 9) + 0.08 * Math.sin(t * 23 + 1),
+            'two parts': t => 0.15 + 0.6 * Math.pow(Math.sin(Math.PI * (t < 0.5 ? t * 2 : t * 2 - 1)), 2) * (t < 0.5 ? 0.85 : 1),
+            'call and response': t => 0.2 + (t < 0.5 ? 0.45 : 0.7) * Math.pow(Math.sin(Math.PI * ((t * 2) % 1)), 1.4)
+        };
+        const COLORS = ['var(--mint)', 'var(--gold)', 'var(--violet)', 'var(--rose)', 'var(--s3)', 'var(--s5)'];
+        const mmss = m => `${Math.floor(m)}:${String(Math.round((m % 1) * 60)).padStart(2, '0')}`;
+        function album(seed) {
+            const r = rng(seed);
+            const pick = list => list[Math.floor(r() * list.length)];
+            const home = pick(GENRES);
+            const n = 3 + Math.floor(r() * 4);
+            const forms = Object.keys(FORMS);
+            const box = $('#tracks');
+            box.textContent = '';
+            let total = 0;
+            for (let k = 0; k < n; k++) {
+                const [kind, lo, hi] = pick(LENGTHS);
+                const len = lo + r() * (hi - lo);
+                total += len;
+                const form = k === 0 && r() < 0.5 ? 'slow build' : pick(forms);
+                const genre = r() < 0.6 ? home : pick(GENRES);
+                const f = FORMS[form], jitter = r() * 10;
+                const pts = Array.from({ length: 61 }, (_, i) => {
+                    const t = i / 60;
+                    const y = Math.min(0.98, Math.max(0.02, f(t) + 0.03 * Math.sin(t * 17 + jitter)));
+                    return `${(t * 100).toFixed(1)},${((1 - y) * 40).toFixed(1)}`;
+                });
+                const el = document.createElement('div');
+                el.className = 'track';
+                el.style.setProperty('--len', len.toFixed(2));
+                el.style.setProperty('--tc', COLORS[k % COLORS.length]);
+                el.innerHTML = `<span class="n">${k + 1} · ${mmss(len)}</span>
+                    <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+                        <path class="area" d="M0,40 L${pts.join(' L')} L100,40 Z"/><path class="line" d="M${pts.join(' L')}"/></svg>
+                    <span class="meta"><b>${genre}</b>${pick(NOTES)} ${pick(SCALES)}<br>${form} · ${kind}</span>`;
+                el.setAttribute('aria-label', `Track ${k + 1}: ${mmss(len)}, ${genre}, ${form}`);
+                box.append(el);
+            }
+            $('#seed').textContent = seed.toString(16).toUpperCase().padStart(6, '0');
+            $('#total').textContent = `${n} tracks · ${mmss(total)}`;
+        }
+        album(0xC0FFEE);
+        $('#reseed').addEventListener('click', () => album(Math.floor(Math.random() * 0xFFFFFF)));
+
+    </script>
+</body>
+</html>

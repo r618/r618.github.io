@@ -53,6 +53,9 @@ Most of the stuff I make relates to humans.
 ## [Hollows Of NHI](https://r618.github.io/HollowsOfNHI/)
 - "A Disclosure Rogue!" - a Rogue variant set in the modern age of complete disclosure.
 
+## [FifthSonic](https://r618.github.io/FifthSonic/)
+- generative electronic music instrument: endless albums steered live with tone pads, genres and scales; AUv3, MIDI and MPE out (iOS/iPadOS/macOS)
+
 ## [CrawlSonic](https://r618.github.io/CrawlSonic/)
 - Hack'n'slash rhythmical dungeon crawler and electronic music generator, with MIDI out and AUv3 as IAP (iOS/iPadOS/macOS)
 
