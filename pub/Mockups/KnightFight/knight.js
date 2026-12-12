@@ -70,10 +70,14 @@ window.KFKnight = (() => {
     attack: (w = .8) => ({
       keys: [['$from', 0], ['windup', w * .8, 'inOut'], ['windup', w], ['strikeMid', w + .07, 'in'], ['strike', w + .16, 'out'], ['follow', w + .42, 'out'], ['$base', w + 1.05, 'inOut']],
       events: [[w * .45, 'glint'], [w, 'swing'], [w + .13, 'strike']],
-      flags: { vulnerable: [0, w + .05], windup: [w * .3, w], attacking: [w, w + .3] }
+      flags: { vulnerable: [0, w + .13], windup: [w * .3, w], attacking: [w, w + .3],
+        coverable: [0, w], committed: [0, w + .18] }
     }),
     blockHit: () => ({ keys: [['$from', 0], ['blockHit', .06, 'snap'], ['guard', .32, 'out'], ['$base', .75, 'inOut']], flags: { guard: [0, .5] } }),
     parryHit: () => ({ keys: [['$from', 0], ['parryHit', .06, 'snap'], ['parry', .3, 'out'], ['$base', .7, 'inOut']], flags: { parry: [0, .4] } }),
+    recoil: duration => ({
+      keys: [['$from', 0], ['hit', .075, 'snap'], ['stagger', duration * .54, 'inOut'], ['$base', duration, 'out']]
+    }),
     death: () => ({
       keys: [['$from', 0], ['hit', .08, 'snap'], ['stagger', .5, 'out'], ['kneel', 1.0, 'inOut'], ['slump', 1.7, 'inOut'], ['slump', 9]],
       events: [[.42, 'drop'], [.95, 'kneel'], [.75, 'dissolve']]
@@ -546,6 +550,9 @@ window.KFKnight = (() => {
       this.clip.dur = this.clip.keys[this.clip.keys.length - 1][1];
       this.clip.fired = new Set();
     }
+    cover() {
+      if (this.flag('coverable') && this.clip.coverAt == null) this.clip.coverAt = this.clipT;
+    }
     stop() { if (this.clip) { this.baseFrom = clonePose(this.out); this.baseT = 0; this.baseFade = .3; } this.clip = null; }
     get busy() { return !!this.clip; }
     flag(name) { const c = this.clip; if (!c || !c.flags || !c.flags[name]) return false; const [a, b] = c.flags[name]; return this.clipT >= a && this.clipT <= b; }
@@ -571,6 +578,16 @@ window.KFKnight = (() => {
       const pb = k1[0] === '$from' ? this.snap : k1[0] === '$base' ? base : POSES[k1[0]];
       const f = (EASE[k1[2]] || EASE.inOut)(clamp((this.clipT - k0[1]) / Math.max(1e-4, k1[1] - k0[1]), 0, 1));
       lerpPose(this.out, pa, pb, f);
+      // Blend just the shield IK targets, leaving the sword arm and torso on the attack clip.
+      if (c.coverAt != null) {
+        const rise = clamp((this.clipT - c.coverAt) / .12, 0, 1);
+        const fall = clamp((c.flags.committed[1] + .1 - this.clipT) / .19, 0, 1);
+        const weight = EASE.inOut(Math.min(rise, fall));
+        for (const key of ['hL', 'aL', 'uL', 'pL']) {
+          const arm = this.out[key], guard = POSES.guard[key];
+          for (let j = 0; j < 3; j++) arm[j] += (guard[j] - arm[j]) * weight;
+        }
+      }
       this.stance = (k1[0] === '$base' ? POSES[this.base] : pb).stance;
       return this.out;
     }

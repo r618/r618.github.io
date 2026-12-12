@@ -63,6 +63,17 @@ window.KFAudio = (() => {
       metal(720 + Math.random() * 80, .12, 1.4, pan); metal(1010, .06, .9, pan);
       hiss(.12, .2, { type: 'highpass', f: 4000, a: .001, pan });
     },
+    armorHit(pan = 0) {
+      if (!ok()) return;
+      tone(172, .17, .32, { to: 62, type: 'triangle', pan });
+      hiss(.1, .32, { f: 3200, to: 650, q: .7, a: .001, pan });
+      metal(305 + Math.random() * 40, .1, .38, pan);
+    },
+    riposte(pan = 0) {
+      if (!ok()) return;
+      tone(490, .21, .08, { to: 720, type: 'triangle', pan });
+      tone(980, .3, .06, { to: 1320, t: .07, pan });
+    },
     hit(pan = 0) {
       if (!ok()) return;
       tone(120, .35, .55, { to: 42, type: 'sine', pan });

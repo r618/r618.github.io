@@ -1,4 +1,4 @@
-// Game loop, swipe input, knight AI, scoring, juice (hit-stop, slow-mo, shake), debris physics.
+// Game loop, swipe input, scoring, juice (hit-stop, slow-mo, shake), debris physics.
 (() => {
   const T = THREE, $ = id => document.getElementById(id);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -72,74 +72,23 @@
       if (speed > .5 || k.dead) for (let i = 0; i < 3; i++) S.smoke.spawn({ pos: p.clone().add(new T.Vector3(rand(-.08, .08), .02, rand(-.08, .08))), vel: new T.Vector3(rand(-.2, .2), rand(.05, .15), rand(-.2, .2)), life: rand(.6, 1), size: .05, size1: .16, color: [.22, .2, .18], alpha: .22, drag: 2 });
     };
     k.onEvent = (name) => onKnightEvent(k, name);
-    G.knights.push(k); G.active = k; G.brain = new Brain(k);
+    G.knights.push(k); G.active = k; G.brain = new KFCombat.Brain(k, G.spawned);
+    document.querySelector('.target').hidden = false;
+    showHealth(G.brain);
     A.materialize(panOf(gate.x));
     $('opponent').textContent = pal.name; $('number').textContent = String(G.spawned).padStart(2, '0');
     document.querySelector('.target').classList.remove('show'); void document.querySelector('.target').offsetWidth; document.querySelector('.target').classList.add('show');
   }
 
-  class Brain {
-    constructor(k) {
-      this.k = k; this.L = 1 - Math.exp(-G.hits / 6); this.state = 'enter'; this.t = 0; this.next = 0;
-      this.reactAt = null; this.cool = 0; this.home = null; this.riposte = false; this.attacking = false;
+  function showHealth(b) {
+    const meter = $('health');
+    if (b.hp === b.maxHP) {
+      meter.replaceChildren(...Array.from({ length: b.maxHP }, () => document.createElement('i')));
+      meter.setAttribute('aria-valuemax', b.maxHP);
+    } else {
+      meter.children[b.hp].classList.add('spent');
     }
-    update(dt) {
-      const k = this.k, L = this.L; this.t += dt;
-      if (this.state === 'enter') {
-        if (k.pos.distanceTo(k.goal) < .08) {
-          this.state = 'fight'; k.setBase('stance', .45); k.turnRate = 7;
-          const r = Math.random();
-          if (G.spawned <= 1 || r < .35) k.play('salute'); else if (r < .6) k.play('taunt');
-          this.next = this.t + rand(.7, 1.3);
-        }
-        return;
-      }
-      if (this.state !== 'fight') return;
-      if (this.reactAt !== null && this.t >= this.reactAt) { this.reactAt = null; this.react(); }
-      if (this.attacking && !k.busy) { this.attacking = false; if (this.home) k.moveTo(this.home.x, this.home.z, 1.2); }
-      if (k.busy || this.t < this.next) return;
-      if (this.riposte) { this.riposte = false; this.attack(.5); return; }
-      const r = Math.random(), pA = .2 + .3 * L;
-      if (r < pA) this.attack();
-      else if (r < pA + .42) this.reposition();
-      else if (r < pA + .55) k.play('guard', rand(.5, 1));
-      else if (r < pA + .62) k.play('taunt');
-      else k.moveTo(k.goal.x + rand(-.2, .2), clamp(k.goal.z + rand(-.15, .15), .1, .6), .8);
-      this.next = this.t + (1.5 - .6 * L) * rand(.6, 1.4);
-    }
-    reposition() {
-      const k = this.k, dir = k.goal.x > 1 ? -1 : k.goal.x < -1 ? 1 : (Math.random() < .5 ? -1 : 1);
-      k.moveTo(clamp(k.goal.x + dir * rand(.5, 1.2), -1.7, 1.7), rand(.12, .55), 1.0 + .6 * this.L);
-    }
-    attack(w) {
-      const k = this.k; w = w ?? rand(.95, 1.15) - .45 * this.L;
-      this.home = k.goal.clone(); this.attacking = true;
-      k.play('attack', w);
-    }
-    onThreat() {
-      const k = this.k;
-      if (this.state !== 'fight' || this.reactAt !== null || this.t < this.cool) return;
-      if (k.busy && (k.flag('vulnerable') || k.flag('attacking') || k.flag('guard') || k.flag('parry'))) return;
-      if (Math.random() < .28 + .52 * this.L) { this.reactAt = this.t + (.26 - .13 * this.L) * rand(.8, 1.25); this.cool = this.t + 1.1 - .4 * this.L; }
-    }
-    react() {
-      const k = this.k; if (k.dead || k.flag('vulnerable') || k.flag('attacking')) return;
-      const r = Math.random();
-      if (r < .5) k.play('guard', rand(.45, .8), .12);
-      else if (r < .65) k.play('parryHigh', rand(.35, .55));
-      else if (r < .85) k.play('parry', rand(.35, .55), .08);
-      else {
-        const dir = k.pos.x > .8 ? -1 : k.pos.x < -.8 ? 1 : (Math.random() < .5 ? -1 : 1);
-        k.play('dodge', .35); k.moveTo(clamp(k.pos.x + dir * .7, -1.8, 1.8), k.goal.z, 2.6);
-      }
-    }
-    onDefended(kind) {
-      const k = this.k;
-      k.play(kind === 'block' ? 'blockHit' : 'parryHit');
-      const back = new T.Vector3(0, 0, -.18).applyAxisAngle(new T.Vector3(0, 1, 0), k.yaw);
-      k.moveTo(clamp(k.pos.x + back.x, -1.8, 1.8), clamp(k.pos.z + back.z, -.2, .7), 1.6);
-      if (Math.random() < .3 + .45 * this.L) { this.riposte = true; this.next = this.t + .05; }
-    }
+    meter.setAttribute('aria-valuenow', b.hp);
   }
 
   function onKnightEvent(k, name) {
@@ -148,7 +97,8 @@
       k.glint = 1; A.glint(pan);
       const a = new T.Vector3(), b = new T.Vector3(); k.swordWorld(a, b);
       S.flashes.spawn(b, Math.PI / 4, [3, 2.6, 1.8], .5, .35);
-      notice('!', .5, 'warn');
+      if (k.clip.riposte) A.riposte(pan);
+      notice(k.clip.riposte ? 'RIPOSTE!' : 'COUNTER NOW', k.clip.flags.vulnerable[1] - k.clipT, 'warn');
     }
     if (name === 'swing') { A.knightSwing(pan); if (G.brain && G.brain.k === k) k.moveTo(k.pos.x, Math.min(1.0, k.pos.z + .35), 3); }
     if (name === 'strike' && !k.dead) playerHurt(k);
@@ -205,7 +155,7 @@
   const ray = new T.Raycaster();
   const ndc = new T.Vector2();
   function probe(px, py) {
-    const k = G.active; if (!k || k.dead) return null;
+    const k = G.active; if (!k || k.dead || !G.brain.ready || k.materialize < .45) return null;
     const r = canvas.getBoundingClientRect();
     ndc.set((px / r.width) * 2 - 1, -(py / r.height) * 2 + 1);
     ray.setFromCamera(ndc, S.camera);
@@ -228,13 +178,17 @@
   }
 
   function resolve(res, dirX, dirY) {
-    const k = G.active, b = G.brain, pan = panOf(res.point.x);
+    const k = G.active, b = G.brain;
+    if (!b || !b.ready || G.paused) return;
+    const pan = panOf(res.point.x);
     const angle = Math.atan2(-dirY, dirX);
     if (res.type === 'block') {
       burst(res.point, 26, .9); S.flashes.spawn(res.point, angle, [3, 2.4, 1.4], .7);
       A.clang(1, pan); S.shake(.22); G.hitStop = .045; k.flash = .35;
       k.impulse(-1.2, -dirX * 1.5, dirX * 1.5, -.5);
-      b.onDefended('block'); notice('BLOCKED', .6); popup(res.point, 'BLOCK', 'grey');
+      b.onDefended('block');
+      if (!k.flag('committed')) notice('BLOCKED', .6);
+      popup(res.point, 'BLOCK', 'grey');
       return;
     }
     if (res.type === 'parry') {
@@ -255,26 +209,42 @@
     G.hits++; G.score += pts;
     if (G.score > G.best) { G.best = G.score; localStorage.setItem('kfBest', G.best); }
     counters();
+    b.takeHit(dirX);
+    showHealth(b);
+    popup(res.point, '+' + pts, 'gold');
+    if (tag) popup(res.point.clone().add(new T.Vector3(0, .25, 0)), tag, 'tag');
+    if (mult > 1) A.combo(mult);
+
+    if (b.hp > 0) {
+      G.hitStop = .045;
+      S.shake(.24); S.punch(.18);
+      burst(res.point, 24, .92);
+      S.flashes.spawn(res.point, angle, [4, 2.8, 1.4], .8, .18);
+      A.armorHit(pan);
+      k.flash = .68; k.U.uFlashCol.value.setRGB(1, .72, .4);
+      k.impulse(-2.2, -dirX * 2, dirX * 3, -.65, dirX * .4);
+      k.sp.headX.kick(head ? -5 : -2); k.sp.headY.kick(dirX * 3);
+      notice(counter ? 'INTERRUPTED' : 'HIT!', .38, 'good');
+      return;
+    }
+
     G.hitStop = .09; G.slow = .22;
     S.shake(.5); S.flash([1, .7, .45], .06); S.aberration(1); S.punch(.5);
     burst(res.point, 55, 1.4); S.flashes.spawn(res.point, angle, [5, 3.4, 1.8], 1.6, .3);
     for (let i = 0; i < 14; i++) S.sparks.spawn({ pos: res.point.clone(), vel: new T.Vector3(rand(-.6, .6), rand(.2, 1.2), rand(-.3, .6)), life: rand(.5, 1.1), size: .02, size1: .002, color: [6, 2, .4], color1: [2, .3, .05], grav: -.4, drag: 2, wobble: 2, floor: false, flicker: true });
-    A.hit(pan); if (mult > 1) A.combo(mult);
+    A.hit(pan);
     k.flash = .9; k.U.uFlashCol.value.setRGB(1, .75, .5); k.dead = true;
     k.impulse(-5, -dirX * 4, dirX * 6, -1.4, dirX * .6); k.sp.headX.kick(-8); k.sp.headY.kick(dirX * 6);
     k.play('death'); k.faceYaw = k.yaw;
     const back = new T.Vector3(dirX * .25, 0, -.45).applyAxisAngle(new T.Vector3(0, 1, 0), 0);
     k.moveTo(clamp(k.pos.x + back.x, -2.2, 2.2), clamp(k.pos.z + back.z, -1, 1), 1.3);
-    b.state = 'dead';
     G.active = null; G.brain = null;
-    popup(res.point, '+' + pts, 'gold');
-    if (tag) setTimeout(() => popup(res.point.clone().add(new T.Vector3(0, .25, 0)), tag, 'tag'), 90);
-    notice(mult > 1 ? `COMBO ×${mult}` : 'HIT!', .8, 'good');
+    notice('DEFEATED', .85, 'good');
     G.nextSpawn = G.gt + 1.25;
   }
 
   // ---------- input ----------
-  const sw = { down: false, id: null, x: 0, y: 0, t: 0, speed: 0, armed: true, fast: false, lastWhoosh: 0, threat: false };
+  const sw = { down: false, id: null, x: 0, y: 0, t: 0, speed: 0, armed: true, lastWhoosh: 0, threat: false, contactX: 0, contactY: 0, dirX: 0, dirY: 0 };
   const cursor = $('cursor');
   function local(e) { const r = arena.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
   function trailPoint(px, py) {
@@ -285,22 +255,53 @@
     const t = (zp - ray.ray.origin.z) / ray.ray.direction.z;
     return ray.ray.origin.clone().addScaledVector(ray.ray.direction, t);
   }
+  // Read the approach in screen space. Only a trajectory toward the silhouette alerts the AI.
+  const projected = new T.Vector3();
+  function warnKnight(px, py, ux, uy, height) {
+    const k = G.active;
+    if (G.paused || !k || sw.threat || !sw.armed || sw.speed < .55) return;
+    projected.copy(k.pos).addScaledVector(up, 1).project(S.camera);
+    const x = (projected.x + 1) * arena.clientWidth / 2 - px;
+    const y = (1 - projected.y) * height / 2 - py;
+    const ahead = x * ux + y * uy;
+    if (ahead < 0 || ahead > height * .8) return;
+    const offset = uy * x - ux * y;
+    if (Math.abs(offset) > height * (.15 + .24 * Math.abs(ux))) return;
+    sw.threat = true;
+    G.brain.onThreat(offset * ux < -.13 * height, Math.abs(uy) > .72);
+  }
+  const up = new T.Vector3(0, 1, 0);
   function process(px, py, time) {
     const H = arena.clientHeight;
     const dx = px - sw.x, dy = py - sw.y, dist = Math.hypot(dx, dy), dtp = Math.max(.001, (time - sw.t) / 1000);
     if (dist < .5) return;
+    const ux = dx / dist, uy = dy / dist;
+    // A held button permits another stroke after a pause or a deliberate reversal.
+    const reverse = ux * sw.dirX + uy * sw.dirY < -.55;
+    const travel = Math.max(Math.hypot(sw.x - sw.contactX, sw.y - sw.contactY), Math.hypot(px - sw.contactX, py - sw.contactY));
+    if (dtp > .14 || (!sw.armed && reverse && travel > .05 * H)) {
+      sw.armed = true;
+      sw.threat = false;
+      sw.speed = 0;
+    }
     const inst = dist / dtp / H;
     sw.speed = sw.speed * .45 + inst * .55;
     const power = clamp((sw.speed - .6) / 1.8, 0, 1);
     if (sw.down) {
       S.trail.add(trailPoint(px, py), tReal, power);
-      if (!sw.threat && sw.speed > .7) { sw.threat = true; G.brain && G.brain.onThreat(); }
+      warnKnight(sw.x, sw.y, ux, uy, H);
       if (sw.speed > 1.5 && performance.now() - sw.lastWhoosh > 260) { sw.lastWhoosh = performance.now(); A.whoosh(power, clamp((px / arena.clientWidth) * 2 - 1, -.8, .8)); }
-      if (sw.armed && sw.speed > .9 && G.active && !G.active.dead) {
+      if (sw.armed && sw.speed > .9 && G.brain && G.brain.ready && !G.paused) {
         const steps = Math.max(1, Math.ceil(dist / 6));
         for (let i = 1; i <= steps; i++) {
           const f = i / steps, res = probe(sw.x + dx * f, sw.y + dy * f);
-          if (res) { sw.armed = false; resolve(res, dx / dist, dy / dist); break; }
+          if (res) {
+            sw.armed = false;
+            sw.dirX = ux; sw.dirY = uy;
+            sw.contactX = sw.x + dx * f; sw.contactY = sw.y + dy * f;
+            resolve(res, ux, uy);
+            break;
+          }
         }
       }
       if (!sw.armed && sw.speed < .3) sw.armed = true;
@@ -316,7 +317,7 @@
   }
   $('begin').onclick = e => { e.stopPropagation(); start(); };
   arena.addEventListener('pointerdown', e => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || sw.down || e.target.closest('button')) return;
     A.init();
     if (!G.started) { start(); }
     const [x, y] = local(e);
@@ -340,6 +341,10 @@
   window.addEventListener('blur', () => release());
 
   $('reset').onclick = () => {
+    release();
+    G.hitStop = 0; G.slow = 1; G.paused = false;
+    document.querySelector('.target').hidden = true;
+    arena.querySelectorAll('.pop').forEach(el => el.remove());
     for (const k of G.knights) k.dispose(); G.knights = []; G.active = null; G.brain = null;
     G.debris = []; G.hits = 0; G.score = 0; G.combo = 0; G.spawned = 0; G.nextSpawn = G.started ? G.gt + .3 : null;
     S.sparks.clear(); S.smoke.clear(); counters(); notice('');

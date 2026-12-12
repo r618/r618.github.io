@@ -8,16 +8,17 @@
 <div class="place"><span class="diamond">✥</span><div><small>LOCATION</small><strong>Stonewatch Keep</strong></div></div>
 <div id="points"><small>SCORE</small><strong id="score">00000</strong><span id="combo"></span></div>
 <div id="notice" role="status"></div>
-<div class="target"><span class="rule"></span><small>OPPONENT <span id="number">01</span></small><span class="rule"></span><strong id="opponent">—</strong></div>
+<div class="target" hidden><span class="rule"></span><small>OPPONENT <span id="number">01</span></small><span class="rule"></span><strong id="opponent">—</strong><div id="health" role="meter" aria-label="Knight health" aria-valuemin="0"></div></div>
 <div id="cursor"></div>
 <div id="fps"></div>
-<div id="intro"><div class="card"><small>SWORD TRAINING</small><h2>Draw your blade</h2><p>Hold the left button and <b>swing fast</b> across a knight.<br>Shields block, parries deflect — strike where they're open.<br>When a blade glints, hit first for a <b>counter</b>.</p><button id="begin">Begin</button></div></div>
+<div id="intro"><div class="card"><small>SWORD TRAINING</small><h2>Draw your blade</h2><p>Hold the left button and <b>swipe fast</b>.<br>Each clean hit breaks one diamond.<br>When the blade glints, hit an exposed spot to <b>counter</b>. A shield block won’t stop the swing.</p><button id="begin">Begin</button></div></div>
 </section>
-<div class="bottom"><div class="instruction"><span class="mouse"></span><span><b>Hold &amp; swing</b> across the knight to strike.</span></div><div class="stats"><span><small>HITS</small> <b id="hits">0</b></span><i></i><span><small>BEST</small> <b id="best">0</b></span><i></i><button id="reset" title="Reset session" aria-label="Reset session">↺</button></div></div></main>
+<div class="bottom"><div class="instruction"><span class="mouse"></span><span><b>Hold &amp; swing</b> then reverse for another hit.</span></div><div class="stats"><span><small>HITS</small> <b id="hits">0</b></span><i></i><span><small>BEST</small> <b id="best">0</b></span><i></i><button id="reset" title="Reset session" aria-label="Reset session">↺</button></div></div></main>
 <script src="three.min.js"></script>
 <script src="textures.js"></script>
 <script src="scene.js"></script>
 <script src="knight.js"></script>
 <script src="audio.js"></script>
+<script src="combat.js"></script>
 <script src="game.js"></script>
 </body></html>
