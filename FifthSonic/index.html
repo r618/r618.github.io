@@ -12,7 +12,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FifthSonic | Generative electronic music</title>
-    <meta name="description" content="A generative music app for iPhone, iPad and Mac. It makes electronic music on its own, user can influence what it plays with tone pads, genres and scales. AUv3, MIDI and MPE out.">
+    <meta name="description" content="A generative music app for iPhone, iPad, Mac and Windows. It makes electronic music on its own, user can influence what it plays with tone pads, genres and scales. AUv3, VST3 and CLAP, MIDI and MPE out.">
     <meta name="author" content="Martin Cvengroš (r618)">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#112936">
@@ -23,7 +23,7 @@
     <meta property="og:site_name" content="Martin Cvengroš | r618">
     <meta property="og:locale" content="en_US">
     <meta property="og:title" content="FifthSonic | Generative electronic music">
-    <meta property="og:description" content="A music app that makes electronic music on its own. User can influence what it plays with tone pads, genres and scales. iPhone, iPad and Mac. AUv3, MIDI and MPE out.">
+    <meta property="og:description" content="A music app that makes electronic music on its own. User can influence what it plays with tone pads, genres and scales. iPhone, iPad, Mac and Windows. AUv3, VST3 and CLAP, MIDI and MPE out.">
     <meta property="og:url" content="https://r618.github.io/FifthSonic/">
     <meta property="og:image" content="https://r618.github.io/FifthSonic/social.png">
     <meta property="og:image:secure_url" content="https://r618.github.io/FifthSonic/social.png">
@@ -34,7 +34,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:creator" content="@r618">
     <meta name="twitter:title" content="FifthSonic | Generative electronic music">
-    <meta name="twitter:description" content="A music app that makes electronic music on its own. User can influence what it plays with tone pads, genres and scales. iPhone, iPad and Mac. AUv3, MIDI and MPE out.">
+    <meta name="twitter:description" content="A music app that makes electronic music on its own. User can influence what it plays with tone pads, genres and scales. iPhone, iPad, Mac and Windows. AUv3, VST3 and CLAP, MIDI and MPE out.">
     <meta name="twitter:image" content="https://r618.github.io/FifthSonic/social.png">
     <meta name="twitter:image:alt" content="FifthSonic icon and title over the app's dashboard">
     <script type="application/ld+json">
@@ -43,7 +43,7 @@
       "@type": "SoftwareApplication",
       "name": "FifthSonic",
       "url": "https://r618.github.io/FifthSonic/",
-      "description": "A generative music app that makes electronic music on its own. User can influence what it plays with tone pads, genres and scales. Runs as an AUv3 instrument and MIDI generator, sends MIDI and MPE.",
+      "description": "A generative music app that makes electronic music on its own. User can influence what it plays with tone pads, genres and scales. Runs as an AUv3 instrument and MIDI generator, and on Windows as a VST3 and CLAP instrument; sends MIDI and MPE.",
       "inLanguage": "en",
       "author": {
         "@type": "Person",
@@ -57,7 +57,8 @@
         "iOS 18 or later",
         "iPadOS 18 or later",
         "macOS 15 or later",
-        "visionOS 2.2 or later"
+        "visionOS 2.2 or later",
+        "Windows 10 or later (x64)"
       ],
       "image": "https://r618.github.io/FifthSonic/social.png",
       "screenshot": "https://r618.github.io/FifthSonic/dashboard-mac.webp"
@@ -305,6 +306,11 @@
         .soon { text-align: center; }
         .soon .tty { display: block; font-size: 2.2rem; line-height: 1.05; color: var(--mint); text-shadow: 0 0 14px var(--glow); }
         .soon small { display: block; margin-top: 6px; color: var(--dim); }
+        .win { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: 18px; padding: 26px 30px; }
+        .win > div:first-child { flex: 1 1 320px; }
+        .win .tty { display: block; font-size: 1.6rem; line-height: 1.05; color: var(--mint); text-shadow: 0 0 14px var(--glow); }
+        .win p { margin: 8px 0 0; color: var(--dim); }
+        .win .cta { margin-top: 0; }
         .reqs { margin: 18px 0 0; text-align: center; color: var(--dim); font: 1.02rem "Glass TTY", monospace; }
 
         /* ── docs ── */
@@ -382,9 +388,10 @@
                 <p class="lede">An app that writes and plays its own electronic music, tracks and albums. User can influence what it plays while it's playing.</p>
                 <div class="cta">
                     <a class="key on" href="https://apps.apple.com/us/app/fifthsonic/id6844349506">App Store ↗</a>
+                    <a class="key on" href="https://buy.polar.sh/polar_cl_PlrTX9YNvJfVpDQY6qFSOiEBAY0OEZXFICiI837sHCG">Windows ↗</a>
                     <a class="key" href="#steer">Details</a>
                 </div>
-                <p class="platforms">iPhone · iPad · Mac · AUv3 instrument &amp; MIDI generator · MIDI &amp; MPE out</p>
+                <p class="platforms">iPhone · iPad · Mac · AUv3 instrument &amp; MIDI generator · Windows player, VST3 &amp; CLAP · MIDI &amp; MPE out</p>
             </div>
 
             <div class="rig panel" id="rig">
@@ -558,6 +565,14 @@
                 <a class="store mac" href="https://apps.apple.com/us/app/fifthsonic/id6844349506"><img src="macappstorebadge.png" alt="Download on the Mac App Store" width="598" height="200"></a>
             </div>
             <p class="reqs">iOS / iPadOS 18+ · macOS 15+ · visionOS 2.2+ · portrait &amp; landscape · No ads · No tracking · No account</p>
+            <div class="win panel">
+                <div>
+                    <span class="tty">Windows</span>
+                    <p>Standalone player plus VST3 and CLAP instrument, MIDI and MPE out. One purchase on Polar: the license key and the installer are in your Polar account after checkout. Free updates for this major version.</p>
+                </div>
+                <div class="cta"><a class="key on" href="https://buy.polar.sh/polar_cl_PlrTX9YNvJfVpDQY6qFSOiEBAY0OEZXFICiI837sHCG">Buy on Polar ↗</a></div>
+            </div>
+            <p class="reqs">Windows 10 / 11 x64 · VST3 &amp; CLAP hosts · Activation online once, then works offline</p>
         </section>
 
         <section id="docs">
