@@ -28,6 +28,10 @@ Most of the stuff I make relates to humans.
 - Asset Store: [o AudioStreamSpeechCerulean o](https://assetstore.unity.com/packages/slug/247489?aid=1100l7sC8), [latest documentation](https://github.com/r618/AudioStreamSpeechCerulean_Docs)
 - For support, please use the [Unity forums](https://forum.unity.com/threads/in-development-audiostreamspeechcelurean.1388841/).
 
+## AudioStreamSpeechCloudStage - Unity-friendly speech recognition/synthesis via Google Cloud Platform
+- Asset Store: [o< AudioStreamSpeechCloudStage >o](https://assetstore.unity.com/packages/slug/448544?aid=1100l7sC8), [latest documentation](https://github.com/r618/AudioStreamSpeechCloudStage_Docs.git)
+- For support, please use the [Unity forums](https://discussions.unity.com/t/in-review-audiostreamspeechcloudstage-gcp-speech-services-for-users-and-games/1744467).
+
 <!-- EOL
 ## AudioStreamSpeechWhisper - Unity asset for offline speech recognition -
 - based on whisper.cpp - a very efficient native implementation of OpenAI's Whisper by [ggerganov](https://github.com/ggerganov/whisper.cpp)
