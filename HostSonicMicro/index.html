@@ -13,7 +13,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HostSonic μ | AUv3 Host for iPhone, iPad and Mac</title>
-    <meta name="description" content="Host Audio Unit instruments, MIDI processors and effects in HostSonic μ for iPhone, iPad and Mac. Mix four tracks, sync with Ableton Link and record audio.">
+    <meta name="description" content="Host Audio Unit instruments, MIDI processors and effects on iPhone, iPad and Mac. Five tracks, step sequencer, sidechain, multi-out, Ableton Link and recording.">
     <meta name="author" content="Martin Cvengroš">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://r618.github.io/HostSonicMicro/">
@@ -21,27 +21,27 @@
     <meta property="og:site_name" content="Martin Cvengroš | r618">
     <meta property="og:locale" content="en_US">
     <meta property="og:title" content="HostSonic μ | AUv3 Host for iPhone, iPad and Mac">
-    <meta property="og:description" content="Host Audio Unit instruments, MIDI processors and effects in HostSonic μ for iPhone, iPad and Mac. Mix four tracks, sync with Ableton Link and record audio.">
+    <meta property="og:description" content="Host Audio Unit instruments, MIDI processors and effects on iPhone, iPad and Mac. Five tracks, step sequencer, sidechain, multi-out, Ableton Link and recording.">
     <meta property="og:url" content="https://r618.github.io/HostSonicMicro/">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:creator" content="@r618">
     <meta name="twitter:title" content="HostSonic μ | AUv3 Host for iPhone, iPad and Mac">
-    <meta name="twitter:description" content="Host Audio Unit instruments, MIDI processors and effects in HostSonic μ for iPhone, iPad and Mac. Mix four tracks, sync with Ableton Link and record audio.">
+    <meta name="twitter:description" content="Host Audio Unit instruments, MIDI processors and effects on iPhone, iPad and Mac. Five tracks, step sequencer, sidechain, multi-out, Ableton Link and recording.">
     <meta property="og:image" content="https://r618.github.io/HostSonicMicro/mainApp_macOS.png">
     <meta property="og:image:secure_url" content="https://r618.github.io/HostSonicMicro/mainApp_macOS.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="3860">
     <meta property="og:image:height" content="2540">
-    <meta property="og:image:alt" content="HostSonic μ Audio Unit host and four-track mixer on Mac">
+    <meta property="og:image:alt" content="HostSonic μ Audio Unit host with five tracks on Mac">
     <meta name="twitter:image" content="https://r618.github.io/HostSonicMicro/mainApp_macOS.png">
-    <meta name="twitter:image:alt" content="HostSonic μ Audio Unit host and four-track mixer on Mac">
+    <meta name="twitter:image:alt" content="HostSonic μ Audio Unit host with five tracks on Mac">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "HostSonic μ",
       "url": "https://r618.github.io/HostSonicMicro/",
-      "description": "Host Audio Unit instruments, MIDI processors and effects in HostSonic μ for iPhone, iPad and Mac. Mix four tracks, sync with Ableton Link and record audio.",
+      "description": "Host Audio Unit instruments, MIDI processors and effects on iPhone, iPad and Mac. Five tracks, step sequencer, sidechain, multi-out, Ableton Link and recording.",
       "inLanguage": "en",
       "author": {
         "@type": "Person",
@@ -50,6 +50,7 @@
       },
       "mainEntityOfPage": "https://r618.github.io/HostSonicMicro/",
       "applicationCategory": "MusicApplication",
+      "softwareVersion": "1.3.0",
       "operatingSystem": [
         "iOS",
         "iPadOS",
@@ -134,6 +135,72 @@
             line-height: 1.25;
             letter-spacing: -0.01em;
             text-shadow: 0 3px 12px rgba(0, 0, 0, 0.7);
+        }
+
+        iframe {
+            max-width: 100%;
+        }
+        .whats-new {
+            max-width: 1240px;
+            margin: 60px auto 0;
+        }
+        .whats-new h2 {
+            margin: 0 0 24px;
+            font-size: 2.2rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+        }
+        .new-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .new-card {
+            background: linear-gradient(180deg, #2a2a2c, #232325);
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            padding: 18px;
+            box-sizing: border-box;
+            text-align: left;
+        }
+        .new-card.wide {
+            grid-column: span 2;
+        }
+        .new-card img {
+            display: block;
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 10px;
+            cursor: zoom-in;
+        }
+        .new-card.wide img {
+            height: 260px;
+            object-fit: contain;
+            object-position: center;
+            background: #111413;
+        }
+        .new-card.wide img.light {
+            background: #fff;
+        }
+        .new-card h3 {
+            margin: 14px 0 6px;
+            font-size: 1.2rem;
+        }
+        .new-card h3:first-child {
+            margin-top: 0;
+        }
+        .new-card p {
+            margin: 0;
+            font-size: 1rem;
+            line-height: 1.4;
+            color: #c5c7cc;
+        }
+        .new-text {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 20px;
         }
 
         .features {
@@ -230,6 +297,11 @@
             margin-bottom: 0;
             padding-top: 28px;
         }
+        .sale {
+            margin: 4px 0 10px;
+            font-weight: 600;
+            color: #22ccbf;
+        }
         /* own block below the feature boxes, with clear separation */
         .download {
             display: flex;
@@ -272,7 +344,35 @@
             margin: 0;
             font-size: 0.9rem;
         }
+        @media screen and (max-width: 1000px) {
+            .new-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media screen and (max-width: 560px) {
+            header h1 {
+                font-size: 4.2vw;
+                letter-spacing: 0;
+            }
+
+            .new-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .new-card.wide {
+                grid-column: auto;
+            }
+
+            .new-card img,
+            .new-card.wide img {
+                height: auto;
+            }
+        }
         @media screen and (max-width: 768px) {
+            .new-text {
+                grid-template-columns: 1fr;
+            }
+
             .features {
                 flex-direction: column;
             }
@@ -300,7 +400,7 @@
     </header>
     <div class="container">
         <p class="hero-tagline">
-            HostSonic μ is a straightforward, focused Audio Unit host for iPhone, iPad and Mac. Quickly combine instruments, MIDI processors, effects, live input and audio or MIDI files across four tracks, its features are deliberately cut, but can still produce and record a complete mix in a DAW-less-like session.
+            A small, focused Audio Unit host for iPhone, iPad and Mac. Combine instruments, MIDI processors, effects, live input and files on five tracks, and record the mix.
         </p>
 
         <div class="hero-devices">
@@ -318,61 +418,65 @@
             <div class="feature">
                 <h2 class="feature-title">Host for Audio Unit plug-ins</h2>
                 <div class="feature-row">
-                    <h3 class="feature-row-title">Four tracks, plug-ins and files</h3>
-                    <img src="host_tracks.png" alt="HostSonic μ four-track mixer with Audio Unit plug-ins and file playback" class="widget-large" width="1536" height="2048" loading="lazy" decoding="async">
-                    <p>Four tracks, each with up to two MIDI processors or generators, one instrument or audio source, and three effects. AUv3 is supported across all platforms, with AUv2 also available on Mac. Sources include device input, Link Audio and audio files.<br><br>File playback has a waveform, start position and looping, and follows the host transport. WAV, AIFF, CAF, MP3, AAC/M4A, ALAC and FLAC are supported, along with other formats the system can decode. Standard MIDI files can play through the bundled GeneralUser GS bank, including program changes and channel 10 drums.</p>
+                    <h3 class="feature-row-title">Five tracks, plug-ins and files</h3>
+                    <img src="host_tracks.png" alt="HostSonic μ mixer with five tracks" class="widget-large" width="1400" height="1018" loading="lazy" decoding="async">
+                    <p>Each track has two MIDI slots, one instrument or audio source, and three effects. AUv3 everywhere, AUv2 on Mac.<br><br>Audio files get a waveform, start position and looping, and follow the transport. MIDI files play through the built-in GM Synth.</p>
                 </div>
                 <div class="feature-row">
                     <h3 class="feature-row-title">Quick access and open sessions</h3>
-                    <img src="host_presets.png" alt="HostSonic μ plug-in presets and saved sessions" class="widget-large" width="1536" height="1075" loading="lazy" decoding="async">
-                    <p>Factory presets are available directly on the slot when a plug-in exposes them, with the plug-in's editor a tap away. The current session saves automatically and returns on relaunch; saved sessions have their own browser.<br><br>Sessions use an open format: ordinary folders with readable Session.json and standard .aupreset files, preserving plug-in states and macro assignments. They can be browsed, copied and backed up in Files or Finder. Imported audio and MIDI files are stored separately in Audio Files and need to accompany a session moved to another device.</p>
+                    <img src="host_presets.png" alt="HostSonic μ factory presets on a plug-in slot" class="widget-large" width="1300" height="890" loading="lazy" decoding="async">
+                    <p>Factory presets sit right on the slot. The current session saves itself and returns on relaunch.<br><br>Saved sessions are ordinary folders with a readable Session.json and standard .aupreset files. Copy and back them up in Files or Finder.</p>
                 </div>
                 <div class="feature-row">
                     <h3 class="feature-row-title">Routing and assignable parameters</h3>
-                    <img src="host_routes.png" alt="HostSonic send, master insert and parameter assignment controls" class="widget-large" width="1536" height="2048" loading="lazy" decoding="async">
-                    <p>The mixer has two shared sends with per-track levels and two serial master inserts. External MIDI and pads target one selected track. MIDI processors feed the instrument and MIDI-enabled effects, including effects on device input and Link Audio tracks. Four assignable macro sliders expose parameters from any loaded plug-in on the main screen.</p>
+                    <img src="host_routes.png" alt="HostSonic μ sends and master inserts" class="widget-large" width="1400" height="1112" loading="lazy" decoding="async">
+                    <p>Two shared sends with per-track levels, two master inserts, and four macro sliders for any plug-in parameter. MIDI also reaches effects that accept it.</p>
                 </div>
                 <div class="feature-row">
                     <h3 class="feature-row-title">Recording & History Machine</h3>
-                    <img src="host_hm.png" alt="HostSonic μ History Machine and stereo recording controls" class="widget-large" width="1536" height="2048" loading="lazy" decoding="async">
-                    <p>History Machine keeps a rolling buffer of the final mix, so recording can include what happened before the button was pressed. Record starts an ordinary take instead. Both save stereo audio through the system dialog.<br><br>Recording formats are AAC/M4A at 256 kbps, lossless 24-bit FLAC (default) and 24-bit WAV. History length and processing sample rate are configurable in Settings.</p>
+                    <img src="host_hm.png" alt="HostSonic μ macros, History Machine and Record controls" class="widget-large" width="1400" height="434" loading="lazy" decoding="async">
+                    <p>History Machine always keeps the last part of the mix, so you can save what you just played. Record starts a normal take.<br><br>AAC, 24-bit FLAC or 24-bit WAV.</p>
                 </div>
             </div>
             <div class="feature">
                 <h2 class="feature-title">MIDI and Ableton Link</h2>
                 <div class="feature-row">
                     <h3 class="feature-row-title">Sync clock</h3>
-                    <p>Internal clock, external MIDI clock and Ableton Link are supported, with MIDI and Link sync available as alternatives. MIDI routing includes CoreMIDI sources, network RTP sessions, Bluetooth MIDI and IAC buses on Mac. Clock output can go to a specific destination or be published as HostSonic Clock.<br><br>The transport has Play, Pause, Resume and Return to start; rewinding MIDI files keeps the audio engine and plug-ins running.</p>
-                    <img src="sync_tempo.png" alt="HostSonic μ tempo, MIDI clock and Ableton Link settings" class="widget-large" width="1536" height="2048" loading="lazy" decoding="async">
+                    <p>Internal clock, MIDI clock or Ableton Link. MIDI in and out over CoreMIDI, network RTP, Bluetooth and, on Mac, IAC. Other apps can follow HostSonic Clock.</p>
+                    <img src="sync_tempo.png" alt="HostSonic μ tempo, MIDI clock and Ableton Link settings" class="widget-large" width="1400" height="1166" loading="lazy" decoding="async">
                 </div>
                 <div class="feature-row">
                     <h3 class="feature-row-title">Send/Receive audio</h3>
-                    <p>Link Audio works in both directions: incoming streams are available as track sources with the usual effects processing, and the final stereo mix can be shared from the mixer. Link controls are accessible from Tempo, the audio source picker and Link Audio Output.</p>
-                    <img src="sync_audio_in.png" alt="HostSonic μ Link Audio input source selection" class="widget-large" width="1536" height="2048" loading="lazy" decoding="async">
+                    <p>Use a Link Audio stream as a track source, with effects. Share the final mix back over Link.</p>
+                    <img src="sync_audio_in.png" alt="HostSonic μ Link Audio input source selection" class="widget-large" width="1156" height="1318" loading="lazy" decoding="async">
                 </div>
                 <div class="feature-row">
-                    <img src="sync_audio_out.png" alt="HostSonic μ Link Audio output sharing controls" class="widget-large" width="1536" height="2048" loading="lazy" decoding="async">
+                    <img src="sync_audio_out.png" alt="HostSonic μ Link Audio output sharing controls" class="widget-large" width="1400" height="352" loading="lazy" decoding="async">
                 </div>
                 <div class="feature-row">
                     <h3 class="feature-row-title">Pads and MIDI files</h3>
-                    <p>Pads play through the selected track's MIDI processors or bypass them in Direct mode. Optional MPE supports per-note pitch bend, vertical CC74 timbre and pressure on compatible displays or with Apple Pencil.<br><br>Either MIDI processor slot can also hold a MIDI file, following host tempo and transport with looping on by default. Incoming MIDI passes through, and the file drives your instruments and MIDI-enabled effects. MIDI files loaded as audio sources use the bundled General MIDI bank instead.</p>
-                    <img src="sync_pads.png" alt="HostSonic μ performance pads and MIDI controls" class="widget-large" width="1536" height="2048" loading="lazy" decoding="async">
+                    <p>Pads play through the track's MIDI slots or straight to the instrument, with optional MPE.<br><br>A MIDI slot can also hold a MIDI file that follows the host's tempo.</p>
+                    <img src="sync_pads.png" alt="HostSonic μ performance pads and MIDI controls" class="widget-large" width="1100" height="1466" loading="lazy" decoding="async">
                 </div>
             </div>
             <div class="feature available">
                 <h2 class="feature-title">Available</h2>
-                Standalone Audio Unit host for Mac, iPhone and iPad. Hosts AUv3 plug-ins on iOS/iPadOS, and AUv3 and AUv2 plug-ins on macOS.
+                For Mac, iPhone, iPhone Duo and iPad.
                 <div class="feature-row">
                     <h3 class="feature-row-title">Mac</h3>
-                    <img src="app_macOS.png" alt="HostSonic standalone host on Mac" class="widget-large" width="2880" height="1800" loading="lazy" decoding="async">
+                    <img src="app_macOS.png" alt="HostSonic standalone host on Mac" class="widget-large" width="1920" height="1200" loading="lazy" decoding="async">
                 </div>
                 <div class="feature-row">
                     <h3 class="feature-row-title">iPhone</h3>
-                    <img src="app_iOS.png" alt="HostSonic standalone host on iPhone" class="widget-large" width="1206" height="2622" loading="lazy" decoding="async">
+                    <img src="app_iOS.png" alt="HostSonic standalone host on iPhone" class="widget-large" width="804" height="1748" loading="lazy" decoding="async">
+                </div>
+                <div class="feature-row">
+                    <h3 class="feature-row-title">iPhone Duo</h3>
+                    <img src="app_iPhoneDuo.png" alt="HostSonic standalone host on iPhone Duo" class="widget-large" width="1400" height="984" loading="lazy" decoding="async">
                 </div>
                 <div class="feature-row">
                     <h3 class="feature-row-title">iPad</h3>
-                    <img src="app_iPadOS.png" alt="HostSonic standalone host on iPad" class="widget-large" width="1536" height="2048" loading="lazy" decoding="async">
+                    <img src="app_iPadOS.png" alt="HostSonic standalone host on iPad" class="widget-large" width="1400" height="1050" loading="lazy" decoding="async">
                 </div>
                 <a href="https://github.com/r618/HostSonicMicro-Docs/blob/master/CHANGELOG.md">Changelog</a>
                 <a href="https://github.com/r618/HostSonicMicro-Docs/blob/master/HELP.md">Help doc - also available within the app</a>
@@ -380,7 +484,68 @@
             </div>
         </div>
 
+        <section class="whats-new">
+            <h2>New in 1.3.0</h2>
+            <div class="new-grid">
+                <div class="new-card wide">
+                    <img src="new_step_sequencer.png" alt="Step sequencer grid with a drum pattern in HostSonic μ" width="1192" height="906" loading="lazy" decoding="async">
+                    <h3>Step sequencer</h3>
+                    <p>16 steps, 8 notes, with velocity, gate and swing. Note sets for synths, GM drums and popular drum apps.</p>
+                </div>
+                <div class="new-card wide">
+                    <img class="light" src="new_pads_hold.png" alt="Held note pads in HostSonic μ" width="1311" height="502" loading="lazy" decoding="async">
+                    <h3>Pad hold</h3>
+                    <p>Tap to start a note, tap again to stop. Notes keep playing on other pages.</p>
+                </div>
+                <div class="new-card">
+                    <img src="new_browser.png" alt="Plug-in browser with favorites and sorting in HostSonic μ" width="1040" height="900" loading="lazy" decoding="async">
+                    <h3>Plug-in browser</h3>
+                    <p>Mark favorites. Sort by name, company, recent or favorite.</p>
+                </div>
+                <div class="new-card">
+                    <img src="new_parameters.png" alt="Plug-in parameters shown as faders in HostSonic μ" width="1096" height="950" loading="lazy" decoding="async">
+                    <h3>Parameters as faders</h3>
+                    <p>Every adjustable plug-in parameter in one list, with live values.</p>
+                </div>
+                <div class="new-card">
+                    <img src="new_sidechain.png" alt="Sidechain key source list in HostSonic μ" width="660" height="580" loading="lazy" decoding="async">
+                    <h3>Sidechain</h3>
+                    <p>Tap Key beside a compatible effect and pick a track or the device input.</p>
+                </div>
+                <div class="new-card">
+                    <img src="new_midi_from.png" alt="Choosing several MIDI source tracks in HostSonic μ" width="672" height="590" loading="lazy" decoding="async">
+                    <h3>MIDI from several tracks</h3>
+                    <p>Layer or chain tracks, such as 1 → 2 → 3. Feedback loops are blocked.</p>
+                </div>
+                <div class="new-card wide">
+                    <img class="light" src="new_landscape.png" alt="HostSonic μ in landscape on iPhone" width="1311" height="604" loading="lazy" decoding="async">
+                    <h3>Landscape layout</h3>
+                    <p>Slimmer controls leave more room for your tracks on iPhone.</p>
+                </div>
+                <div class="new-card wide">
+                    <img src="new_fullscreen.png" alt="Plug-in filling the screen in landscape in HostSonic μ" width="1311" height="604" loading="lazy" decoding="async">
+                    <h3>Full-height plug-ins</h3>
+                    <p>Hide the bar in landscape and give the plug-in the whole height.</p>
+                </div>
+            </div>
+            <div class="new-text">
+                <div class="new-card">
+                    <h3>Multi-out</h3>
+                    <p>Play a multi-output instrument's extra outputs on other tracks, each with its own effects, sends and fader.</p>
+                </div>
+                <div class="new-card">
+                    <h3>Inter-App Audio</h3>
+                    <p>Load IAA instruments, generators and effects on iPhone and iPad. Sounds are set and saved in the app itself.</p>
+                </div>
+                <div class="new-card">
+                    <h3>Audio from video</h3>
+                    <p>Load the sound of a MOV, MP4 or M4V from Files or Photos.</p>
+                </div>
+            </div>
+        </section>
+
         <h2 class="price">€9.99</h2>
+        <p class="sale">On sale until January 6</p>
         <!-- <small>(* no IAP/ads)</small> -->
         <small>One purchase includes all supported platforms.</small>
         <div class="download">
@@ -402,7 +567,7 @@
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = lightbox.querySelector('img');
 
-        document.querySelectorAll('.feature-row img, .hero-devices img').forEach(img => {
+        document.querySelectorAll('.feature-row img, .hero-devices img, .new-card img').forEach(img => {
             img.addEventListener('click', () => {
                 lightboxImg.src = img.src;
                 lightboxImg.alt = img.alt;
